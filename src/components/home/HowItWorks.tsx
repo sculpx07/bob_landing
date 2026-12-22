@@ -91,7 +91,7 @@ export function HowItWorks() {
           </p>
           <h2 className="font-display text-3xl font-bold leading-[1.1] text-white md:text-5xl">
             Three simple steps to your{' '}
-            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">big night</span>
+            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">big celebration</span>
           </h2>
         </div>
 

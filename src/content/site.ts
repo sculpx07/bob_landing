@@ -16,6 +16,11 @@ export const SITE = {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.address.replace(/\n/g, ' '))}`
   },
   instagramUrl: 'https://www.instagram.com/',
+  // TODO: link to your Google reviews page; the "See all reviews on Google" button shows once this is set
+  googleReviewsUrl: '',
+  // TODO: PLACEHOLDER numbers (bob-talkies' defaults, not verified). Replace with your real Google rating and review count.
+  googleRating: 4.9,
+  googleReviewCount: 847,
   facebookUrl: 'https://www.facebook.com/',
   youtubeUrl: 'https://www.youtube.com/',
 } as const

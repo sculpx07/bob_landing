@@ -7,6 +7,7 @@ import { VibeHallVideo } from '@/components/home/VibeHallVideo'
 import { Theatres } from '@/components/home/Theatres'
 import { Celebrations } from '@/components/home/Celebrations'
 import { HowItWorks } from '@/components/home/HowItWorks'
+import { GoogleReviews } from '@/components/home/GoogleReviews'
 import { FinalCta } from '@/components/home/FinalCta'
 
 export default function HomePage() {
@@ -22,6 +23,7 @@ export default function HomePage() {
       <SectionReveal style="curtain"><Theatres /></SectionReveal>
       <SectionReveal style="rise"><Celebrations /></SectionReveal>
       <SectionReveal style="unfold"><HowItWorks /></SectionReveal>
+      <SectionReveal style="rise"><GoogleReviews /></SectionReveal>
       <SectionReveal style="zoom"><FinalCta /></SectionReveal>
     </PageShell>
   )
