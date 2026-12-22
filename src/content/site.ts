@@ -6,7 +6,15 @@ export const SITE = {
   whatsappNumber: '919888994989',
   phone: { display: '+91-98889 94989', href: 'tel:+919888994989' },
   location: 'Hyderabad',
-  address: 'Hyderabad, Telangana', // TODO: full address
+  address: [
+    'BOB Talkies (Private Theatres),',
+    'Plot 2 & 3, 4th Floor, SR A2Z Heights,',
+    'Gokul Plots Junction, near KPHB 9th Phase,',
+    'Kukatpally, Hyderabad 500085',
+  ].join('\n'),
+  get mapUrl() {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.address.replace(/\n/g, ' '))}`
+  },
   instagramUrl: 'https://www.instagram.com/',
   facebookUrl: 'https://www.facebook.com/',
   youtubeUrl: 'https://www.youtube.com/',
@@ -19,7 +27,6 @@ export const whatsappLink = (text = "Hi! I'd like to know more about BOB Talkies
 
 export const NAV_LINKS = [
   { label: 'Theatres', href: '#theatres' },
-  { label: 'Why BOB', href: '#why-bob' },
+  { label: 'Celebrations', href: '#celebrations' },
   { label: 'How it works', href: '#how-it-works' },
-  { label: 'FAQ', href: '#faq' },
 ] as const

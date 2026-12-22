@@ -3,9 +3,7 @@ import { ArrowRight, Users } from 'lucide-react'
 import { THEATRES } from '@/content/landing'
 import { THEATRE_THEMES } from '@/content/theatreThemes'
 import { whatsappLink } from '@/content/site'
-
-const formatINR = (rupees: number) =>
-  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(rupees)
+import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 // sparkle dots scattered along each wave (deterministic so they never jump between renders)
 const dots = (n: number, seed: number, x0: number, x1: number, y: (t: number) => number, spread: number) =>
@@ -79,7 +77,7 @@ export function Theatres() {
   }, [])
 
   return (
-    <section id="theatres" className="relative scroll-mt-28 overflow-hidden py-14 md:py-20" aria-labelledby="featured-theatres-heading">
+    <section id="theatres" className="relative scroll-mt-36 overflow-hidden py-14 md:py-20" aria-labelledby="featured-theatres-heading">
       <style>{`
         @keyframes ftGlow { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
         @keyframes ftSpark { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
@@ -171,24 +169,11 @@ export function Theatres() {
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center justify-between gap-3">
-                        <div>
-                          {t.price ? (
-                            <>
-                              <p className="text-[10px] font-medium leading-none text-white/50">Starting from</p>
-                              <p className="mt-1 text-base font-black leading-none text-[#F5C76A]">{formatINR(t.price)}</p>
-                            </>
-                          ) : (
-                            <p className="text-sm font-semibold text-[#F5C76A]">Ask for price</p>
-                          )}
-                        </div>
-                        <span
-                          className="flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white ring-1 ring-transparent transition-all duration-300 group-hover:shadow-[0_0_18px_rgba(245,199,106,0.35)] group-hover:ring-[#F5C76A]/70"
-                          style={{ background: 'linear-gradient(135deg, #87004F 0%, #3B002A 100%)', boxShadow: '0 4px 14px rgba(135,0,79,0.4)' }}
-                        >
-                          View &amp; Book <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-                        </span>
-                      </div>
+                      <span
+                        className="flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3.5 text-base font-extrabold text-white shadow-[0_6px_20px_rgba(37,211,102,0.35)] transition-all duration-300 group-hover:bg-[#1ebe59] group-hover:shadow-[0_8px_26px_rgba(37,211,102,0.55)]"
+                      >
+                        <WhatsAppIcon size={22} /> Book via WhatsApp
+                      </span>
                     </div>
                   </a>
                 </li>

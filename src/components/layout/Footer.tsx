@@ -19,7 +19,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-[260px_1fr_1fr] gap-10 mb-10">
           <div className="flex flex-col gap-5">
-            <img src={LOGO_URL} alt="BOB Talkies" className="h-14 w-auto self-start" />
+            <img src={LOGO_URL} alt="BOB Talkies" className="h-20 w-auto self-start" />
             <p className="text-white/55 text-sm leading-relaxed max-w-[240px]">
               Hyderabad's most loved private theatre experience for every celebration worth remembering.
             </p>
@@ -49,10 +49,10 @@ export function Footer() {
                 <WhatsAppIcon size={13} className="text-[#c9a84c] shrink-0" />
                 WhatsApp Us
               </a>
-              <div className="flex items-start gap-2">
+              <a href={SITE.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white transition-colors">
                 <MapPin size={13} className="text-[#c9a84c] shrink-0 mt-0.5" />
-                <span>{SITE.address}</span>
-              </div>
+                <address className="not-italic whitespace-pre-line leading-relaxed">{SITE.address}</address>
+              </a>
             </div>
             <div className="flex gap-3 mt-5">
               {socials.map((s) => (

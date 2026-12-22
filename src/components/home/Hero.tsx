@@ -23,7 +23,7 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#2a0430]/55 via-[#2a0430]/30 to-[#430948]" />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-6 pt-36 pb-20 text-center">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 pt-32 md:pt-36 pb-24 md:pb-32 text-center">
         <p className="text-gold-400 text-sm font-medium tracking-[0.3em] uppercase mb-5">Private Theatre · Hyderabad</p>
         <h1 className="font-display font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] max-w-4xl mx-auto">
           Hyderabad's{' '}

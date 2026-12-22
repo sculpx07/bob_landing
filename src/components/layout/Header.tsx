@@ -34,9 +34,9 @@ export function Header() {
           </a>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 h-20 md:h-24 flex items-center justify-between">
         <a href="#top" aria-label="BOB Talkies home">
-          <img src={LOGO_URL} alt="BOB Talkies" className="h-10 md:h-12 w-auto" />
+          <img src={LOGO_URL} alt="BOB Talkies" className="h-14 md:h-20 w-auto" />
         </a>
 
         <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
