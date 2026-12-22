@@ -7,7 +7,7 @@ export function PageShell({ children, className }: { children: ReactNode; classN
 
 export function Section({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={cn('scroll-mt-20 py-16 md:py-24', className)}>
+    <section id={id} className={cn('scroll-mt-28 py-16 md:py-24', className)}>
       <div className="max-w-7xl mx-auto px-4 md:px-6">{children}</div>
     </section>
   )

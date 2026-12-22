@@ -1,19 +1,17 @@
-import { Cake, Heart, Gem, Trophy, Clapperboard, Users, Sparkles, Volume2, Armchair, PartyPopper, UtensilsCrossed, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { Heart, Clapperboard, Users, Sparkles, Volume2, Armchair, PartyPopper, UtensilsCrossed, ShieldCheck, type LucideIcon } from 'lucide-react'
 
-export const CELEBRATIONS = [
-  { id: 'birthday', label: 'Birthday Parties', blurb: 'Balloons, cake and your favourite film on a 4K screen.', image: '/Images/Occasions/date-night.webp', icon: Cake },
-  { id: 'proposal', label: 'Proposals', blurb: 'A moment she will never forget, planned down to the last light.', image: '/Images/Occasions/proposal-moments.webp', icon: Heart },
-  { id: 'anniversary', label: 'Anniversaries & Date Nights', blurb: 'Candle-lit, private and just for the two of you.', image: '/Images/Occasions/Romantic-proposal.webp', icon: Gem },
-  { id: 'sports', label: 'Sports Nights', blurb: 'Match day with friends on a giant screen and real surround sound.', image: '/Images/Occasions/sports-nights.webp', icon: Trophy },
-  { id: 'fan', label: 'Fan Screenings', blurb: 'First-day, first-show energy, with your own crowd.', image: '/Images/Occasions/fan-screenings.webp', icon: Clapperboard },
-] as const satisfies readonly { id: string; label: string; blurb: string; image: string; icon: LucideIcon }[]
-
-export const THEATRES = [
-  { id: 'cosmos', name: 'Cosmos', blurb: 'Starry ceiling and plush recliners for an out-of-this-world night.', image: '/Images/Theatres/cosmos.webp' },
-  { id: 'delight', name: 'Delight', blurb: 'Warm, cosy and made for intimate celebrations.', image: '/Images/Theatres/delight.webp' },
-  { id: 'filmdom', name: 'Filmdom', blurb: 'A true cinema feel for movie lovers and fan groups.', image: '/Images/Theatres/filmdom.webp' },
-  { id: 'heavens', name: 'Heavens', blurb: 'Elegant and spacious, ideal for bigger gatherings.', image: '/Images/Theatres/heavens.webp' },
-] as const
+/**
+ * The five private theatres. `price` is the starting price in rupees and `guests` the
+ * [min, max] party size; both are optional and hidden when missing.
+ * TODO: fill in price / guests for Cosmos, Delight and Vibe Hall (only Heavens and Filmdom are confirmed).
+ */
+export const THEATRES: readonly { id: string; name: string; image: string; price?: number; guests?: readonly [number, number] }[] = [
+  { id: 'heavens', name: 'Heavens', image: '/Images/Theatres/heavens.webp', price: 1799, guests: [4, 10] },
+  { id: 'filmdom', name: 'Filmdom', image: '/Images/Theatres/filmdom.webp', price: 2699, guests: [6, 13] },
+  { id: 'delight', name: 'Delight', image: '/Images/Theatres/delight.webp' },
+  { id: 'cosmos', name: 'Cosmos', image: '/Images/Theatres/cosmos.webp' },
+  { id: 'vibe-hall', name: 'Vibe Hall', image: '/Images/Theatres/vibe-hall.webp', guests: [20, 40] },
+]
 
 export const PERKS: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Clapperboard, title: '4K Projection', text: 'A huge, razor-sharp screen for movies, matches and your own content.' },

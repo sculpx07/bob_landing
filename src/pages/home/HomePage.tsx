@@ -3,7 +3,7 @@ import { Seo } from '@/components/seo/Seo'
 import { SectionReveal } from '@/components/home/SectionReveal'
 import { Hero } from '@/components/home/Hero'
 import { StatsStrip } from '@/components/home/StatsStrip'
-import { Celebrations } from '@/components/home/Celebrations'
+import { VibeHallVideo } from '@/components/home/VibeHallVideo'
 import { Theatres } from '@/components/home/Theatres'
 import { WhyBob } from '@/components/home/WhyBob'
 import { HowItWorks } from '@/components/home/HowItWorks'
@@ -19,7 +19,7 @@ export default function HomePage() {
       />
       <Hero />
       <StatsStrip />
-      <SectionReveal style="rise"><Celebrations /></SectionReveal>
+      <SectionReveal style="rise"><VibeHallVideo /></SectionReveal>
       <SectionReveal style="curtain"><Theatres /></SectionReveal>
       <SectionReveal style="rise"><WhyBob /></SectionReveal>
       <SectionReveal style="unfold"><HowItWorks /></SectionReveal>

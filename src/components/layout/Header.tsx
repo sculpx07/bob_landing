@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, Phone, X } from 'lucide-react'
+import { MapPin, Menu, Phone, X } from 'lucide-react'
 import { LOGO_URL } from '@/lib/brand'
 import { BOOK_MESSAGE, NAV_LINKS, SITE, whatsappLink } from '@/content/site'
 import { cn } from '@/lib/utils/cn'
@@ -24,6 +24,16 @@ export function Header() {
         scrolled || open ? 'bg-[#2a0430]/95 backdrop-blur border-b border-white/10' : 'bg-transparent',
       )}
     >
+      <div className="bg-gold-gradient text-[#2a0430]">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-9 flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold">
+          <span className="flex items-center gap-1.5">
+            <MapPin size={15} aria-hidden="true" /> {SITE.location}
+          </span>
+          <a href={SITE.phone.href} className="flex items-center gap-1.5 hover:underline underline-offset-2" aria-label={`Call us on ${SITE.phone.display}`}>
+            <Phone size={15} aria-hidden="true" /> {SITE.phone.display}
+          </a>
+        </div>
+      </div>
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
         <a href="#top" aria-label="BOB Talkies home">
           <img src={LOGO_URL} alt="BOB Talkies" className="h-10 md:h-12 w-auto" />
