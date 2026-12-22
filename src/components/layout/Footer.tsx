@@ -1,0 +1,74 @@
+import { Phone, MapPin } from 'lucide-react'
+import { LOGO_URL } from '@/lib/brand'
+import { NAV_LINKS, SITE, whatsappLink } from '@/content/site'
+import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
+import { InstagramIcon } from '@/components/icons/InstagramIcon'
+import { FacebookIcon } from '@/components/icons/FacebookIcon'
+import { YoutubeIcon } from '@/components/icons/YoutubeIcon'
+
+export function Footer() {
+  const year = new Date().getFullYear()
+  const socials = [
+    { icon: <InstagramIcon size={16} />, href: SITE.instagramUrl, label: 'Instagram' },
+    { icon: <FacebookIcon size={16} />, href: SITE.facebookUrl, label: 'Facebook' },
+    { icon: <YoutubeIcon size={16} />, href: SITE.youtubeUrl, label: 'YouTube' },
+  ]
+
+  return (
+    <footer className="bg-[#0a0710] border-t border-white/10 pt-14 pb-6">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-[260px_1fr_1fr] gap-10 mb-10">
+          <div className="flex flex-col gap-5">
+            <img src={LOGO_URL} alt="BOB Talkies" className="h-14 w-auto self-start" />
+            <p className="text-white/55 text-sm leading-relaxed max-w-[240px]">
+              Hyderabad's most loved private theatre experience for every celebration worth remembering.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-white font-bold text-base uppercase tracking-wider mb-2">Explore</h3>
+            <div className="w-8 h-0.5 bg-[#c9a84c] mb-4 rounded-full" />
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-sm text-white/55 hover:text-white transition-colors">{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-white font-bold text-base uppercase tracking-wider mb-2">Contact</h3>
+            <div className="w-8 h-0.5 bg-[#c9a84c] mb-4 rounded-full" />
+            <div className="space-y-2.5 text-sm text-white/55">
+              <a href={SITE.phone.href} className="flex items-center gap-2 hover:text-white transition-colors">
+                <Phone size={13} className="text-[#c9a84c] shrink-0" />
+                {SITE.phone.display}
+              </a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+                <WhatsAppIcon size={13} className="text-[#c9a84c] shrink-0" />
+                WhatsApp Us
+              </a>
+              <div className="flex items-start gap-2">
+                <MapPin size={13} className="text-[#c9a84c] shrink-0 mt-0.5" />
+                <span>{SITE.address}</span>
+              </div>
+            </div>
+            <div className="flex gap-3 mt-5">
+              {socials.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                  className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/65 hover:text-[#c9a84c] hover:border-[#c9a84c] transition-colors">
+                  {s.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-5 text-xs text-white/40 text-center">
+          © {year} BOB Talkies. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  )
+}

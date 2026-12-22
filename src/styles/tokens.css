@@ -1,0 +1,38 @@
+﻿:root {
+  /* Backgrounds */
+  --bg-base: #fff8f9;
+  --bg-surface: #fff4e9;
+  --bg-elevated: #ffffff;
+  --bg-navy: #f6e6ef;
+
+  /* Borders */
+  --border-subtle: #e6d3e4;
+
+  /* Text */
+  --text-primary: #5c1535;
+  --text-secondary: #5b2535;
+  --text-muted: #7d4555;
+
+  /* Gold palette */
+  --gold-400: #d9a24a;
+  --gold-500: #b8872f;
+  --gold-600: #8f6420;
+
+  /* Accents */
+  --champagne-200: #F1E3B8;
+  --crimson-500: #B3263E;
+
+  /* Semantic */
+  --success: #3FBF7F;
+  --warning: #E0A82E;
+  --danger: #E5484D;
+
+  /* Radius */
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+}
