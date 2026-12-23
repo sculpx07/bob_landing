@@ -1,4 +1,4 @@
-import { Phone } from 'lucide-react'
+import { Globe, Phone } from 'lucide-react'
 // imported (not in public/) so every build names the file after its content
 import heroVideo from '@/assets/hero.mp4'
 import heroPoster from '@/assets/hero-poster.jpg'
@@ -46,19 +46,15 @@ export function Hero() {
           <Button asChild size="xl">
             <a href={SITE.phone.href}><Phone size={20} /> Book via Call</a>
           </Button>
-        </div>
-
-        <p className="mt-6 text-white/70 text-sm md:text-base">
-          Planning a bigger event?{' '}
-          <a
-            href="https://bobtalkies.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gold-400 font-medium underline underline-offset-4 hover:text-gold-300"
+          <Button
+            asChild
+            size="xl"
+            variant="secondary"
+            className="!bg-white !border-white !text-[#430948] font-bold shadow-[0_0_0_3px_rgba(245,199,106,0.55),0_10px_30px_rgba(255,255,255,0.35)] hover:!bg-gold-400 hover:!border-gold-400 hover:-translate-y-0.5 transition-all animate-pulse"
           >
-            Visit bobtalkies.com →
-          </a>
-        </p>
+            <a href="https://bobtalkies.com/" target="_blank" rel="noopener noreferrer"><Globe size={20} /> Book via Website</a>
+          </Button>
+        </div>
       </div>
     </section>
   )
