@@ -2,6 +2,7 @@ import { CalendarDays, Moon, Phone, Sun } from 'lucide-react'
 import { Section } from '@/components/layout/PageShell'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { BOOK_MESSAGE, SITE, whatsappLink } from '@/content/site'
+import { LOGO_URL } from '@/lib/brand'
 
 const BULBS = 22
 
@@ -43,8 +44,10 @@ export function FinalCta() {
         @keyframes ctaSpark { 0%, 100% { opacity: .2; transform: scale(.8) rotate(0); } 50% { opacity: .9; transform: scale(1.15) rotate(20deg); } }
         .cta-beam { animation: ctaBeam 7s ease-in-out infinite; }
         .cta-bulb { animation: ctaBulb 1.6s ease-in-out infinite; }
+        @keyframes ctaFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
         .cta-spark { animation: ctaSpark 3.4s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .cta-beam, .cta-bulb, .cta-spark { animation: none; } }
+        .cta-float { animation: ctaFloat 4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .cta-beam, .cta-bulb, .cta-spark, .cta-float { animation: none; } }
       `}</style>
 
       <div
@@ -78,6 +81,14 @@ export function FinalCta() {
 
         {/* content */}
         <div className="relative z-[4] mx-auto flex max-w-3xl flex-col items-center px-6 pb-16 pt-20 text-center sm:px-10 md:pb-20 md:pt-24">
+          <img
+            src={LOGO_URL}
+            alt="BOB Talkies"
+            width={160}
+            height={160}
+            loading="lazy"
+            className="cta-float mb-4 h-24 w-auto drop-shadow-[0_0_22px_rgba(245,199,106,0.55)] md:h-32"
+          />
           <p className="mb-5 inline-flex items-center gap-2 rounded-md border-2 border-[#F5C76A] bg-[#2a0430]/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.35em] text-[#F5C76A] shadow-[0_0_18px_rgba(245,199,106,0.45)]">
             ★ Now booking ★
           </p>
