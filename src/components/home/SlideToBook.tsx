@@ -76,6 +76,8 @@ export function SlideToBook() {
 
       <a
         ref={track}
+        draggable={false}
+        onDragStart={(e) => e.preventDefault()}
         href={URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -99,9 +101,9 @@ export function SlideToBook() {
           />
 
           {/* label */}
-          <span className="relative z-[1] flex flex-col items-center pl-14 pr-6 text-center leading-tight" style={{ opacity: 1 - progress * 1.4 }}>
-            <span className="sb-text text-xl font-extrabold tracking-wide sm:text-2xl">Slide to Book via Website</span>
-            <span className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-400/90">
+          <span className="relative z-[1] flex flex-col items-center pl-[84px] pr-4 text-center sm:pl-[92px] sm:pr-6 leading-tight" style={{ opacity: 1 - progress * 1.4 }}>
+            <span className="sb-text whitespace-nowrap text-lg font-extrabold tracking-normal sm:text-2xl sm:tracking-wide">Slide to Book<span className="hidden sm:inline"> via Website</span></span>
+            <span className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] sm:tracking-[0.25em] text-gold-400/90">
               bobtalkies.com <ChevronsRight size={14} className="sb-nudge" aria-hidden="true" />
             </span>
           </span>
