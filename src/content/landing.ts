@@ -2,13 +2,13 @@ import { CalendarDays, Film, PartyPopper, type LucideIcon } from 'lucide-react'
 
 /**
  * The five private theatres. `guests` is the [min, max] party size, hidden when missing.
- * TODO: Cosmos has no guest range yet. Delight (2–4) is from a bob-talkies test file, so confirm it.
+ * TODO: Delight (2–4) is from a bob-talkies test file, so confirm it.
  */
 export const THEATRES: readonly { id: string; name: string; image: string; guests?: readonly [number, number] }[] = [
   { id: 'heavens', name: 'Heavens', image: '/Images/Theatres/heavens.webp', guests: [4, 10] },
   { id: 'filmdom', name: 'Filmdom', image: '/Images/Theatres/filmdom.webp', guests: [6, 13] },
   { id: 'delight', name: 'Delight', image: '/Images/Theatres/delight.webp', guests: [2, 4] },
-  { id: 'cosmos', name: 'Cosmos', image: '/Images/Theatres/cosmos.webp' },
+  { id: 'cosmos', name: 'Cosmos', image: '/Images/Theatres/cosmos.webp', guests: [8, 18] },
   { id: 'vibe-hall', name: 'Vibe Hall', image: '/Images/Theatres/vibe-hall.webp', guests: [20, 40] },
 ]
 

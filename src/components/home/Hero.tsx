@@ -47,6 +47,18 @@ export function Hero() {
             <a href={SITE.phone.href}><Phone size={20} /> Book via Call</a>
           </Button>
         </div>
+
+        <p className="mt-6 text-white/70 text-sm md:text-base">
+          Planning a bigger event?{' '}
+          <a
+            href="https://bobtalkies.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gold-400 font-medium underline underline-offset-4 hover:text-gold-300"
+          >
+            Visit bobtalkies.com →
+          </a>
+        </p>
       </div>
     </section>
   )
