@@ -32,18 +32,20 @@ export function EnquiryBar() {
     const get = (k: string) => String(data.get(k) ?? '').trim()
     const name = get('name')
     const email = get('email')
-    if (!name || !email) {
-      setError('Please enter your name and email.')
-      return
-    }
-    setError('')
     const phone = get('phone')
+    const phoneDigits = phone.replace(/\D/g, '')
+    if (!name) return setError('Please enter your name.')
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) return setError('Please enter a valid phone number.')
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Please enter a valid email address.')
+    if (!get('event')) return setError('Please select an event.')
+    if (!get('date')) return setError('Please pick a date.')
+    setError('')
     const lines = [
       "Hi! I'd like to enquire about a celebration at BOB Talkies.",
       `Name: ${name}`,
-      phone && `Phone: ${get('code')} ${phone}`,
-      get('event') && `Event: ${get('event')}`,
-      get('date') && `Date: ${prettyDate(get('date'))}`,
+      `Phone: ${get('code')} ${phone}`,
+      `Event: ${get('event')}`,
+      `Date: ${prettyDate(get('date'))}`,
       `Email: ${email}`,
     ].filter(Boolean)
     window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
@@ -68,12 +70,12 @@ export function EnquiryBar() {
             <input name="name" type="text" placeholder="Your name" autoComplete="name" required className={input} />
           </Field>
 
-          <Field label="Phone">
+          <Field label="Phone *">
             <div className="flex gap-2">
               <select name="code" aria-label="Country code" defaultValue="+91" className={`${input} !w-[88px] shrink-0 !px-2`}>
                 {COUNTRY_CODES.map((c) => <option key={c} value={c} className="bg-[#2a0430]">{c}</option>)}
               </select>
-              <input name="phone" type="tel" inputMode="tel" placeholder="Phone number" autoComplete="tel-national" className={input} />
+              <input name="phone" type="tel" inputMode="tel" placeholder="Phone number" autoComplete="tel-national" required className={input} />
             </div>
           </Field>
 
@@ -81,15 +83,15 @@ export function EnquiryBar() {
             <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required className={input} />
           </Field>
 
-          <Field label="Event">
-            <select name="event" defaultValue="" className={`${input} appearance-auto`}>
+          <Field label="Event *">
+            <select name="event" defaultValue="" required className={`${input} appearance-auto`}>
               <option value="" disabled className="bg-[#2a0430]">Select event</option>
               {EVENT_TYPES.map((t) => <option key={t} value={t} className="bg-[#2a0430]">{t}</option>)}
             </select>
           </Field>
 
-          <Field label="Date">
-            <input name="date" type="date" className={input} />
+          <Field label="Date *">
+            <input name="date" type="date" required className={input} />
           </Field>
 
           <div className="flex items-end">
