@@ -1,9 +1,10 @@
-import { Globe, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 // imported (not in public/) so every build names the file after its content
 import heroVideo from '@/assets/hero.mp4'
 import heroPoster from '@/assets/hero-poster.jpg'
 import { Button } from '@/components/ui/Button'
 import { BOOK_MESSAGE, SITE, whatsappLink } from '@/content/site'
+import { SlideToBook } from '@/components/home/SlideToBook'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 export function Hero() {
@@ -46,15 +47,9 @@ export function Hero() {
           <Button asChild size="xl">
             <a href={SITE.phone.href}><Phone size={20} /> Book via Call</a>
           </Button>
-          <Button
-            asChild
-            size="xl"
-            variant="secondary"
-            className="!bg-white !border-white !text-[#430948] font-bold shadow-[0_0_0_3px_rgba(245,199,106,0.55),0_10px_30px_rgba(255,255,255,0.35)] hover:!bg-gold-400 hover:!border-gold-400 hover:-translate-y-0.5 transition-all animate-pulse"
-          >
-            <a href="https://bobtalkies.com/" target="_blank" rel="noopener noreferrer"><Globe size={20} /> Book via Website</a>
-          </Button>
         </div>
+
+        <SlideToBook />
       </div>
     </section>
   )
