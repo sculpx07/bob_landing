@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EVENT_TYPES } from '@/content/landing'
@@ -23,7 +23,10 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 /** "dd-mm-yyyy" for the message, from the date input's yyyy-mm-dd */
 const prettyDate = (iso: string) => (iso ? iso.split('-').reverse().join('-') : '')
 
-export function EnquiryBar() {
+/** The enquiry form. "bar" is the wide card on the page, "popup" is the stacked version inside the modal. */
+export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'popup'; onSent?: () => void }) {
+  const headingId = useId()
+  const popup = variant === 'popup'
   const [error, setError] = useState('')
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -49,23 +52,24 @@ export function EnquiryBar() {
       `Email: ${email}`,
     ].filter(Boolean)
     window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
+    onSent?.()
   }
 
   return (
-    <section aria-labelledby="enquiry-heading" className="relative z-10 -mt-14 md:-mt-20 px-4 md:px-6">
-      <form
-        onSubmit={onSubmit}
-        noValidate
-        className="mx-auto max-w-5xl rounded-3xl border border-gold-400/40 bg-gradient-to-br from-white/[0.14] to-white/[0.05] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.45),0_0_30px_rgba(245,199,106,0.12)] backdrop-blur-xl md:p-8"
-      >
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      aria-labelledby={headingId}
+      className={popup ? 'p-6 sm:p-8' : 'mx-auto max-w-5xl rounded-3xl border border-gold-400/40 bg-gradient-to-br from-white/[0.14] to-white/[0.05] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.45),0_0_30px_rgba(245,199,106,0.12)] backdrop-blur-xl md:p-8'}
+    >
         <div className="mb-6 text-center">
           <p className="text-gold-400 text-xs font-medium tracking-[0.3em] uppercase mb-2">Plan your celebration</p>
-          <h2 id="enquiry-heading" className="font-display text-2xl md:text-3xl font-bold text-white">
+          <h2 id={headingId} className="font-display text-2xl md:text-3xl font-bold text-white">
             Tell us about your <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">special day</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className={`grid grid-cols-1 gap-4 ${popup ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}>
           <Field label="Name *">
             <input name="name" type="text" placeholder="Your name" autoComplete="name" required className={input} />
           </Field>
@@ -94,7 +98,7 @@ export function EnquiryBar() {
             <input name="date" type="date" required className={input} />
           </Field>
 
-          <div className="flex items-end">
+          <div className={`flex items-end ${popup ? 'sm:col-span-2' : ''}`}>
             <Button type="submit" size="lg" fullWidth className="h-12 rounded-xl">
               Send Enquiry <Send size={16} aria-hidden="true" />
             </Button>
@@ -103,7 +107,14 @@ export function EnquiryBar() {
 
         {error && <p role="alert" className="mt-4 text-center text-sm text-[#ffb4b4]">{error}</p>}
         <p className="mt-4 text-center text-xs text-white/50">We will reply on WhatsApp with slots and pricing.</p>
-      </form>
+    </form>
+  )
+}
+
+export function EnquiryBar() {
+  return (
+    <section aria-label="Enquiry" className="relative z-10 -mt-14 md:-mt-20 px-4 md:px-6">
+      <EnquiryForm />
     </section>
   )
 }

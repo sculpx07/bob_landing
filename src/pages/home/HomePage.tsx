@@ -3,6 +3,7 @@ import { Seo } from '@/components/seo/Seo'
 import { SectionReveal } from '@/components/home/SectionReveal'
 import { Hero } from '@/components/home/Hero'
 import { EnquiryBar } from '@/components/home/EnquiryBar'
+import { EnquiryPopup } from '@/components/home/EnquiryPopup'
 import { VibeHallVideo } from '@/components/home/VibeHallVideo'
 import { Theatres } from '@/components/home/Theatres'
 import { Celebrations } from '@/components/home/Celebrations'
@@ -25,6 +26,7 @@ export default function HomePage() {
       <SectionReveal style="unfold"><HowItWorks /></SectionReveal>
       <SectionReveal style="rise"><GoogleReviews /></SectionReveal>
       <SectionReveal style="zoom"><FinalCta /></SectionReveal>
+      <EnquiryPopup />
     </PageShell>
   )
 }
