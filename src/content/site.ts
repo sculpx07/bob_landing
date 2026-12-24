@@ -4,7 +4,7 @@ export const SITE = {
   tagline: 'Premium Private Theatre in Hyderabad',
   // TODO: real numbers / links (digits only for WhatsApp, country code first)
   whatsappNumber: '918790564989',
-  phone: { display: '+91-98889 94989', href: 'tel:+919888994989' },
+  phone: { display: '+91-87905 64989', href: 'tel:+918790564989' },
   location: 'Hyderabad',
   address: [
     'BOB Talkies (Private Theatres),',
