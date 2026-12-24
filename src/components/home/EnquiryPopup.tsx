@@ -3,24 +3,32 @@ import { X } from 'lucide-react'
 import { EnquiryForm } from '@/components/home/EnquiryBar'
 
 const DELAY_MS = 15_000
-const SEEN_KEY = 'bob-enquiry-popup-seen'
+const SENT_KEY = 'bob-enquiry-sent'
 
-/** Opens the enquiry form as a modal 15 seconds after the page loads, once per browser session. */
+/**
+ * Opens the enquiry form as a modal 15 seconds after the page loads, and again 15 seconds after
+ * each time the visitor closes it. It never stacks, and it stops for good once an enquiry is sent.
+ */
 export function EnquiryPopup() {
   const [open, setOpen] = useState(false)
+  const [sent, setSent] = useState(() => {
+    try { return localStorage.getItem(SENT_KEY) === '1' } catch { return false }
+  })
   const dialog = useRef<HTMLDivElement>(null)
 
+  // the countdown only runs while the popup is closed and no enquiry has been sent
   useEffect(() => {
-    let seen = false
-    try { seen = sessionStorage.getItem(SEEN_KEY) === '1' } catch { /* storage blocked: still show once per load */ }
-    if (seen) return
+    if (open || sent) return
     const t = setTimeout(() => setOpen(true), DELAY_MS)
     return () => clearTimeout(t)
-  }, [])
+  }, [open, sent])
 
-  const close = useCallback(() => {
+  const close = useCallback(() => setOpen(false), [])
+
+  const onSent = useCallback(() => {
+    try { localStorage.setItem(SENT_KEY, '1') } catch { /* ignore */ }
+    setSent(true)
     setOpen(false)
-    try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* ignore */ }
   }, [])
 
   // Esc closes, background does not scroll while open, focus moves into the dialog
@@ -66,7 +74,7 @@ export function EnquiryPopup() {
         >
           <X size={18} />
         </button>
-        <EnquiryForm variant="popup" onSent={close} />
+        <EnquiryForm variant="popup" onSent={onSent} />
       </div>
     </div>
   )
