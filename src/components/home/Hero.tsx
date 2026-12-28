@@ -4,7 +4,6 @@ import heroVideo from '@/assets/hero.mp4'
 import heroPoster from '@/assets/hero-poster.jpg'
 import { Button } from '@/components/ui/Button'
 import { BOOK_MESSAGE, SITE, whatsappLink } from '@/content/site'
-import { SlideToBook } from '@/components/home/SlideToBook'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 export function Hero() {
@@ -49,7 +48,6 @@ export function Hero() {
           </Button>
         </div>
 
-        <SlideToBook />
       </div>
     </section>
   )

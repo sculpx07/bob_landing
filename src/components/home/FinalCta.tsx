@@ -3,7 +3,6 @@ import { Section } from '@/components/layout/PageShell'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { BOOK_MESSAGE, SITE, whatsappLink } from '@/content/site'
 import { LOGO_URL } from '@/lib/brand'
-import { SlideToBook } from '@/components/home/SlideToBook'
 
 const BULBS = 22
 
@@ -133,7 +132,6 @@ export function FinalCta() {
             </a>
           </div>
 
-          <SlideToBook />
         </div>
 
         {/* marquee bulbs along the bottom edge */}
