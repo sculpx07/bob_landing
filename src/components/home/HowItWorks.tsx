@@ -66,9 +66,6 @@ function PartyBackdrop() {
   )
 }
 
-// ticket outline: a half-circle notch bitten out of both sides at the tear line (56px above the bottom)
-const NOTCH =
-  'radial-gradient(circle 13px at 0 calc(100% - 56px), transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% calc(100% - 56px), transparent 97%, #000) right / 51% 100% no-repeat'
 
 export function HowItWorks() {
   return (
@@ -105,26 +102,19 @@ export function HowItWorks() {
                     'relative flex h-full flex-col text-center shadow-[0_18px_44px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-2',
                     last ? 'bg-gradient-to-br from-[#F5C76A] via-[#E8A83E] to-[#c9953a] text-[#2a0430]' : 'bg-gradient-to-b from-white/[0.17] to-white/[0.07] text-white backdrop-blur-sm',
                   )}
-                  style={{ mask: NOTCH, WebkitMask: NOTCH, borderRadius: 22 }}
+                  style={{ borderRadius: 22 }}
                 >
                   <div className="flex flex-1 flex-col items-center px-6 pb-8 pt-7">
-                    <p className={cn('mb-4 text-[11px] font-bold uppercase tracking-[0.3em]', last ? 'text-[#2a0430]/70' : 'text-gold-400')}>Scene {i + 1}</p>
+                    <p className={cn('mb-4 text-[11px] font-bold uppercase tracking-[0.3em]', last ? 'text-[#2a0430]/70' : 'text-gold-400')}>Step {i + 1}</p>
                     <div className={cn('relative mb-5 flex h-16 w-16 items-center justify-center rounded-full', last ? 'bg-[#2a0430] text-gold-400' : 'bg-gold-gradient text-[#2a0430] shadow-gold-glow')}>
                       <Icon size={28} aria-hidden="true" />
                     </div>
                     <h3 className="font-display text-xl font-bold md:text-2xl">{title}</h3>
                     <p className={cn('mt-2 max-w-[17rem] text-sm leading-relaxed', last ? 'text-[#2a0430]/80' : 'text-white/75')}>{text}</p>
                   </div>
-
-                  {/* tear line + stub */}
-                  <div className={cn('mx-4 border-t-2 border-dashed', last ? 'border-[#2a0430]/35' : 'border-white/30')} aria-hidden="true" />
-                  <div className={cn('flex h-[54px] items-center justify-between px-6 text-[11px] font-bold uppercase tracking-[0.25em]', last ? 'text-[#2a0430]/75' : 'text-white/55')}>
-                    <span>Admit one</span>
-                    <span aria-hidden="true">No. 0{i + 1}</span>
-                  </div>
                 </div>
 
-                {/* desktop: a dotted, winding trail from this ticket to the next */}
+                {/* desktop: a dotted, winding trail from this card to the next */}
                 {i < STEPS.length - 1 && (
                   <svg aria-hidden="true" viewBox="0 0 56 48" preserveAspectRatio="none" className="absolute left-full top-[34%] z-0 hidden h-12 w-14 overflow-visible md:block">
                     <circle cx="0" cy="24" r="4" fill="#F5C76A" />
@@ -141,7 +131,7 @@ export function HowItWorks() {
                     <circle cx="56" cy="24" r="4" fill="#F5C76A" />
                   </svg>
                 )}
-                {/* phones: a dotted trail down to the next ticket */}
+                {/* phones: a dotted trail down to the next card */}
                 {i < STEPS.length - 1 && (
                   <span aria-hidden="true" className="absolute left-1/2 top-full block h-8 -translate-x-1/2 border-l-[3px] border-dotted border-gold-400/70 md:hidden" />
                 )}
