@@ -26,9 +26,9 @@ export function Header() {
     >
       <div className="bg-gold-gradient text-[#2a0430]">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-9 flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold">
-          <span className="flex items-center gap-1.5">
+          <a href={SITE.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:underline underline-offset-2" aria-label={`Open BOB Talkies in Google Maps (${SITE.location})`}>
             <MapPin size={15} aria-hidden="true" /> {SITE.location}
-          </span>
+          </a>
           <a href={SITE.phone.href} className="flex items-center gap-1.5 hover:underline underline-offset-2" aria-label={`Call us on ${SITE.phone.display}`}>
             <Phone size={15} aria-hidden="true" /> {SITE.phone.display}
           </a>
