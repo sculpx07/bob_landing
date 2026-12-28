@@ -4,30 +4,31 @@ import { EnquiryForm } from '@/components/home/EnquiryBar'
 
 const DELAY_MS = 15_000
 const SENT_KEY = 'bob-enquiry-sent'
+const SHOWN_KEY = 'bob-enquiry-shown'
 
 /**
- * Opens the enquiry form as a modal 15 seconds after the page loads, and again 15 seconds after
- * each time the visitor closes it. It never stacks, and it stops for good once an enquiry is sent.
+ * Opens the enquiry form as a modal 15 seconds after the page loads, only once per visit.
+ * It does not come back after being closed, and never shows once an enquiry has been sent.
  */
 export function EnquiryPopup() {
   const [open, setOpen] = useState(false)
-  const [sent, setSent] = useState(() => {
-    try { return localStorage.getItem(SENT_KEY) === '1' } catch { return false }
-  })
   const dialog = useRef<HTMLDivElement>(null)
 
-  // the countdown only runs while the popup is closed and no enquiry has been sent
   useEffect(() => {
-    if (open || sent) return
-    const t = setTimeout(() => setOpen(true), DELAY_MS)
+    try {
+      if (localStorage.getItem(SENT_KEY) === '1' || sessionStorage.getItem(SHOWN_KEY) === '1') return
+    } catch { /* storage blocked: still show it */ }
+    const t = setTimeout(() => {
+      try { sessionStorage.setItem(SHOWN_KEY, '1') } catch { /* ignore */ }
+      setOpen(true)
+    }, DELAY_MS)
     return () => clearTimeout(t)
-  }, [open, sent])
+  }, [])
 
   const close = useCallback(() => setOpen(false), [])
 
   const onSent = useCallback(() => {
     try { localStorage.setItem(SENT_KEY, '1') } catch { /* ignore */ }
-    setSent(true)
     setOpen(false)
   }, [])
 
