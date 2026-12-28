@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import { ArrowRight, Users } from 'lucide-react'
 import { THEATRES } from '@/content/landing'
 import { THEATRE_THEMES } from '@/content/theatreThemes'
@@ -41,41 +40,6 @@ function GoldWave({ className, sparks, flip }: { className: string; sparks: type
 }
 
 export function Theatres() {
-  const stripRef = useRef<HTMLUListElement>(null)
-
-  // slow auto-scroll to the left, looping seamlessly over a duplicated list; pauses on hover
-  useEffect(() => {
-    const node = stripRef.current
-    if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frameId = 0
-    let paused = false
-    let pos = node.scrollLeft
-    let last = performance.now()
-    const SPEED = 38 // px per second, independent of the frame rate
-    const step = (now: number) => {
-      const dt = Math.min(now - last, 100)
-      last = now
-      const loop = node.scrollWidth / 2
-      if (!paused && loop > 0) {
-        if (Math.abs(node.scrollLeft - pos) > 2) pos = node.scrollLeft // visitor scrolled by hand
-        pos += (SPEED * dt) / 1000
-        if (pos >= loop) pos = 0
-        node.scrollLeft = pos
-      }
-      frameId = requestAnimationFrame(step)
-    }
-    const pause = () => { paused = true }
-    const resume = () => { paused = false }
-    node.addEventListener('mouseenter', pause)
-    node.addEventListener('mouseleave', resume)
-    frameId = requestAnimationFrame(step)
-    return () => {
-      cancelAnimationFrame(frameId)
-      node.removeEventListener('mouseenter', pause)
-      node.removeEventListener('mouseleave', resume)
-    }
-  }, [])
-
   return (
     <section id="theatres" className="relative scroll-mt-36 overflow-hidden py-14 md:py-20" aria-labelledby="featured-theatres-heading">
       <style>{`
@@ -89,97 +53,116 @@ export function Theatres() {
       <GoldWave className="pointer-events-none absolute left-0 top-0 z-0 h-auto w-[200px] sm:w-[280px] lg:w-[400px]" sparks={TL_DOTS} />
       <GoldWave className="pointer-events-none absolute bottom-0 right-0 z-0 h-auto w-[200px] sm:w-[280px] lg:w-[400px]" sparks={BR_DOTS} flip />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 md:px-6 lg:grid-cols-[minmax(0,440px)_1fr] lg:gap-10">
-        {/* Left copy */}
-        <div className="relative">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 md:px-6">
+        <div className="text-center">
           <h2 id="featured-theatres-heading" className="font-display text-3xl font-black leading-[1.08] tracking-tight text-white md:text-5xl">
-            <span className="whitespace-nowrap">Explore Our Private</span>
-            <span className="block bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">Theatres</span>
+            Explore Our Private{' '}
+            <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">Theatres</span>
           </h2>
-          <p className="mt-5 max-w-[22rem] text-lg leading-relaxed text-white/90">
+          <p className="mt-4 text-lg leading-relaxed text-white/90">
             Find unique theatres. Perfect for every celebration.
           </p>
-          <a
-            href={whatsappLink('Hi! Please share photos and prices of your theatres.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/cta mt-8 inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-base font-bold text-white shadow-[0_0_26px_rgba(245,199,106,0.35)] ring-1 ring-[#F5C76A]/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(245,199,106,0.55)]"
-            style={{ background: 'linear-gradient(120deg, #E8A83E 0%, #C1604A 48%, #87004F 100%)' }}
-          >
-            Explore All Theatres <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
-          </a>
         </div>
 
-        {/* Cards strip */}
-        <div
-          className="relative -my-10 overflow-hidden py-10"
-          style={{
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 3%, black 95%, transparent 100%)',
-            maskImage: 'linear-gradient(to right, transparent 0%, black 3%, black 95%, transparent 100%)',
-          }}
-        >
-          <ul ref={stripRef} className="-my-10 flex gap-6 overflow-x-auto px-3 py-10 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: 'none' }}>
-            {[...THEATRES, ...THEATRES].map((t, n) => {
-              const theme = THEATRE_THEMES[t.id]
-              const duplicate = n >= THEATRES.length
-              return (
-                <li key={`${t.id}-${n}`} aria-hidden={duplicate || undefined} className="w-[300px] shrink-0 sm:w-[340px]">
+        {/* One theatre per row, photo and copy swapping sides; each row glows in its theme colour */}
+        <ul className="mt-14 flex flex-col gap-16 md:mt-20 md:gap-24">
+          {THEATRES.map((t, i) => {
+            const theme = THEATRE_THEMES[t.id]
+            const accent = theme?.accent ?? '#F5C76A'
+            const flip = i % 2 === 1
+            return (
+              <li key={t.id} className="group relative grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-0">
+                {/* soft colour wash behind the row */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -inset-y-16 w-3/4 ${flip ? 'right-[-10%]' : 'left-[-10%]'}`}
+                  style={{ background: `radial-gradient(closest-side, ${accent}38, transparent)` }}
+                />
+
+                <div className={`relative md:col-span-7 md:row-start-1 ${flip ? 'md:col-start-6' : 'md:col-start-1'}`}>
+                  {/* offset outline frame */}
+                  <div
+                    aria-hidden="true"
+                    className={`absolute inset-0 translate-y-3 rounded-[2rem] border transition-transform duration-500 ${flip ? 'translate-x-3 group-hover:translate-x-5' : '-translate-x-3 group-hover:-translate-x-5'} group-hover:translate-y-5`}
+                    style={{ borderColor: `${accent}80` }}
+                  />
+                  <div
+                    className="relative aspect-[16/10] overflow-hidden rounded-[2rem]"
+                    style={{ boxShadow: `0 30px 70px rgba(0,0,0,0.55), 0 0 45px ${accent}40` }}
+                  >
+                    <img
+                      src={t.image}
+                      alt={`${t.name} private theatre`}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a0220]/60 via-transparent to-transparent" />
+                  </div>
+                </div>
+
+                {/* glass panel that overlaps the photo on desktop */}
+                <div
+                  className={`relative z-10 overflow-hidden rounded-3xl border border-white/15 p-6 backdrop-blur-xl md:col-span-6 md:row-start-1 md:p-9 ${flip ? 'md:col-start-1' : 'md:col-start-7'}`}
+                  style={{
+                    background: `linear-gradient(145deg, ${accent}26 0%, rgba(26,2,32,0.9) 45%, rgba(13,0,16,0.94) 100%)`,
+                    boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
+                  }}
+                >
+                  <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-5 top-2 font-display text-7xl font-black text-transparent md:text-8xl"
+                    style={{ WebkitTextStroke: `1px ${accent}55` }}
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+
+                  {theme && (
+                    <p className="relative max-w-[75%] text-xs font-bold uppercase tracking-[0.18em]" style={{ color: accent }}>
+                      {theme.emoji} {theme.name}
+                    </p>
+                  )}
+                  <h3 className="relative mt-3 font-display text-4xl font-black leading-tight text-white md:text-5xl">{t.name}</h3>
+                  <div aria-hidden="true" className="mt-4 h-1 w-16 rounded-full transition-all duration-500 group-hover:w-28" style={{ background: accent }} />
+
+                  {t.guests && (
+                    <div className="mt-5 flex items-center gap-3">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ background: `${accent}22`, border: `1px solid ${accent}55` }}>
+                        <Users size={18} style={{ color: accent }} aria-hidden="true" />
+                      </span>
+                      <p className="text-white/60">
+                        <span className="mr-2 font-display text-2xl font-black text-white">{t.guests[0]}–{t.guests[1]}</span>
+                        Guests
+                      </p>
+                    </div>
+                  )}
+
                   <a
                     href={whatsappLink(`Hi! I'd like to book the ${t.name} theatre.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    tabIndex={duplicate ? -1 : undefined}
-                    className="group relative flex flex-col overflow-hidden rounded-[1.6rem] transition-all duration-500 hover:-translate-y-1.5"
-                    style={{
-                      border: '1.5px solid rgba(245,199,106,0.62)',
-                      boxShadow: '0 12px 34px rgba(0,0,0,0.4), 0 0 26px rgba(245,199,106,0.22), 0 0 18px rgba(135,0,79,0.35)',
-                    }}
+                    aria-label={`Book ${t.name} via WhatsApp`}
+                    className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-base font-black text-[#3d0a24] transition-all duration-300 hover:scale-105 hover:brightness-110 sm:w-auto"
+                    style={{ background: 'linear-gradient(135deg,#c9a84c,#eed98a 50%,#c9a84c)', boxShadow: '0 8px 26px rgba(201,168,76,0.35)' }}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 z-10 rounded-[1.6rem] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                      style={{ boxShadow: 'inset 0 0 0 1px rgba(245,199,106,0.85)' }}
-                    />
-                    <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/9' }}>
-                      <img
-                        src={t.image}
-                        alt={`${t.name} private theatre`}
-                        loading="lazy"
-                        draggable={false}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      {theme && (
-                        <span
-                          className="absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[9px] font-black uppercase tracking-wide"
-                          style={{ background: theme.badgeBg, color: theme.accent, border: `1px solid ${theme.accent}40` }}
-                        >
-                          {theme.emoji} {theme.name}
-                        </span>
-                      )}
-                      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#1a0010] to-transparent" />
-                    </div>
-
-                    <div className="flex flex-col gap-3 px-4 pb-4 pt-3" style={{ background: 'linear-gradient(180deg, #1a0010 0%, #0d0007 100%)' }}>
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="font-display text-lg font-bold leading-tight text-white">{t.name}</p>
-                        {t.guests && (
-                          <span className="mt-0.5 flex shrink-0 items-center gap-1 text-xs text-white/60">
-                            <Users size={11} className="text-[#F5C76A]" />
-                            {t.guests[0]}–{t.guests[1]} Guests
-                          </span>
-                        )}
-                      </div>
-                      <span
-                        className="flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3.5 text-base font-extrabold text-white shadow-[0_6px_20px_rgba(37,211,102,0.35)] transition-all duration-300 group-hover:bg-[#1ebe59] group-hover:shadow-[0_8px_26px_rgba(37,211,102,0.55)]"
-                      >
-                        <WhatsAppIcon size={22} /> Book via WhatsApp
-                      </span>
-                    </div>
+                    <WhatsAppIcon size={20} /> Book via WhatsApp
                   </a>
-                </li>
-              )
-            })}
-          </ul>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+
+        <div className="mt-16 text-center">
+          <a
+            href={whatsappLink('Hi! Please share photos and prices of your theatres.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/cta inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-base font-bold text-white shadow-[0_0_26px_rgba(245,199,106,0.35)] ring-1 ring-[#F5C76A]/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(245,199,106,0.55)]"
+            style={{ background: 'linear-gradient(120deg, #E8A83E 0%, #C1604A 48%, #87004F 100%)' }}
+          >
+            Explore All Theatres <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
+          </a>
         </div>
       </div>
     </section>
