@@ -2,6 +2,7 @@ import { ArrowRight, Users } from 'lucide-react'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
 import { withName } from '@/lib/utils/withName'
+import { Slideshow } from '@/components/home/Slideshow'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 // sparkle dots scattered along each wave (deterministic so they never jump between renders)
@@ -73,6 +74,7 @@ export function Theatres() {
             const { theme } = t
             const accent = theme.color
             const flip = i % 2 === 1
+            const images = t.images?.length ? t.images : [t.image].filter(Boolean)
             return (
               <li key={t.id} className="group relative grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-0">
                 {/* soft colour wash behind the row */}
@@ -93,15 +95,7 @@ export function Theatres() {
                     className="relative aspect-[16/10] overflow-hidden rounded-[2rem]"
                     style={{ boxShadow: `0 30px 70px rgba(0,0,0,0.55), 0 0 45px ${accent}40` }}
                   >
-                    {t.image && (
-                      <img
-                        src={t.image}
-                        alt={`${t.name} private theatre`}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a0220]/60 via-transparent to-transparent" />
+                    <Slideshow images={images} alt={`${t.name} private theatre`} coveredSide={flip ? 'left' : 'right'} />
                   </div>
                 </div>
 

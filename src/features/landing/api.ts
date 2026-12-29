@@ -8,7 +8,7 @@ const withImages = <T extends { image: string }>(items: T[]) => items.map((item)
 
 export const toLandingData = (data: LandingData): LandingData => ({
   ...data,
-  theatres: { ...data.theatres, items: withImages(data.theatres.items) },
+  theatres: { ...data.theatres, items: withImages(data.theatres.items).map((t) => ({ ...t, images: t.images?.map(mediaUrl) })) },
   celebrations: { ...data.celebrations, items: withImages(data.celebrations.items) },
 })
 

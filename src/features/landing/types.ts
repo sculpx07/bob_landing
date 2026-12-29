@@ -63,6 +63,8 @@ export interface Theatre {
   id: string
   name: string
   image: string
+  /** every photo of the theatre, the first one being `image` */
+  images?: string[]
   guestsMin: number
   guestsMax: number
   /** name '' = no theme line */
