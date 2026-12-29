@@ -1,9 +1,10 @@
 import { Phone } from 'lucide-react'
-import { MESSAGES } from '@/content/messages'
+import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 export function WhatsAppFab() {
+  const { messages } = useLanding()
   const { phoneHref, whatsappLink } = useContact()
   return (
     <>
@@ -17,7 +18,7 @@ export function WhatsAppFab() {
       </a>
 
       <a
-        href={whatsappLink(MESSAGES.general)}
+        href={whatsappLink(messages.general)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"

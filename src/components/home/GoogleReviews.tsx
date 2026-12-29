@@ -114,7 +114,7 @@ export function GoogleReviews() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/20"
             >
-              <GoogleIcon size={18} /> See all reviews on Google <ArrowUpRight size={16} aria-hidden="true" />
+              <GoogleIcon size={18} /> {reviews.buttonText} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
         )}

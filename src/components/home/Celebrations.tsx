@@ -1,9 +1,9 @@
 import { ArrowUpRight } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
-import { MESSAGES } from '@/content/messages'
 import { useLanding } from '@/features/landing/LandingProvider'
 import type { Celebration } from '@/features/landing/types'
 import { useContact } from '@/features/landing/useContact'
+import { withName } from '@/lib/utils/withName'
 import { repeatToFill } from '@/lib/utils/repeatToFill'
 
 /** cards that fill the widest row */
@@ -14,6 +14,7 @@ const EDGE_FADE = 'linear-gradient(to right, transparent 0%, black 6%, black 94%
 
 function Card({ item, index, hidden }: { item: Celebration; index: number; hidden?: boolean }) {
   const { label, image } = item
+  const { celebrations, messages } = useLanding()
   const { whatsappLink } = useContact()
   return (
     <li aria-hidden={hidden || undefined} className="mr-3 w-[46vw] shrink-0 sm:w-[34vw] md:mr-5 md:w-[260px] lg:w-[280px]">
@@ -31,7 +32,7 @@ function Card({ item, index, hidden }: { item: Celebration; index: number; hidde
         </div>
 
         <a
-          href={whatsappLink(MESSAGES.celebration(label))}
+          href={whatsappLink(withName(messages.celebration, label))}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={hidden ? -1 : undefined}
@@ -39,7 +40,7 @@ function Card({ item, index, hidden }: { item: Celebration; index: number; hidde
         >
           <span className="flex min-w-0 items-center gap-2">
             <WhatsAppIcon size={17} className="shrink-0" />
-            <span className="truncate">WhatsApp for {label}</span>
+            <span className="truncate">{withName(celebrations.buttonText, label)}</span>
           </span>
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#1aa851] transition-transform duration-300 group-hover:rotate-45">
             <ArrowUpRight size={16} aria-hidden="true" />

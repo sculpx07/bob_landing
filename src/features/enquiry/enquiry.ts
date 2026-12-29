@@ -1,4 +1,5 @@
 import { config } from '@/lib/config'
+import type { FormTexts } from '@/features/landing/types'
 import { getAttribution } from './attribution'
 
 export interface Enquiry {
@@ -34,13 +35,13 @@ export async function saveEnquiry({ event, ...enquiry }: Enquiry): Promise<void>
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
 }
 
-/** The same enquiry as a WhatsApp message. */
-export const enquiryMessage = ({ name, mobile, email, event, date }: Enquiry) =>
+/** The same enquiry as a WhatsApp message: the first line, then what was filled in. */
+export const enquiryMessage = (firstLine: string, texts: FormTexts, { name, mobile, email, event, date }: Enquiry) =>
   [
-    "Hi! I'd like to enquire about a celebration at BOB Talkies.",
-    `Name: ${name}`,
-    `Phone: ${mobile}`,
-    `Event: ${event.label}`,
-    `Date: ${prettyDate(date)}`,
-    `Email: ${email}`,
+    firstLine,
+    `${texts.nameLabel}: ${name}`,
+    `${texts.phoneLabel}: ${mobile}`,
+    `${texts.eventLabel}: ${event.label}`,
+    `${texts.dateLabel}: ${prettyDate(date)}`,
+    `${texts.emailLabel}: ${email}`,
   ].join('\n')

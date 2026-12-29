@@ -1,5 +1,4 @@
 import { CalendarDays, Film, PartyPopper, Phone } from 'lucide-react'
-import { MESSAGES } from '@/content/messages'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
@@ -71,7 +70,7 @@ function PartyBackdrop() {
 }
 
 export function HowItWorks() {
-  const { steps } = useLanding()
+  const { buttons, messages, steps } = useLanding()
   const { phoneHref, whatsappLink } = useContact()
   return (
     <section id="how-it-works" className="relative scroll-mt-36 overflow-hidden py-20 md:py-28">
@@ -111,7 +110,7 @@ export function HowItWorks() {
                   style={{ borderRadius: 22 }}
                 >
                   <div className="flex flex-1 flex-col items-center px-6 pb-8 pt-7">
-                    <p className={cn('mb-4 text-[11px] font-bold uppercase tracking-[0.3em]', last ? 'text-[#2a0430]/70' : 'text-gold-400')}>Step {i + 1}</p>
+                    <p className={cn('mb-4 text-[11px] font-bold uppercase tracking-[0.3em]', last ? 'text-[#2a0430]/70' : 'text-gold-400')}>{steps.stepLabel} {i + 1}</p>
                     <div className={cn('relative mb-5 flex h-16 w-16 items-center justify-center rounded-full', last ? 'bg-[#2a0430] text-gold-400' : 'bg-gold-gradient text-[#2a0430] shadow-gold-glow')}>
                       <Icon size={28} aria-hidden="true" />
                     </div>
@@ -148,18 +147,18 @@ export function HowItWorks() {
 
         <div className="mt-14 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-16">
           <a
-            href={whatsappLink(MESSAGES.book)}
+            href={whatsappLink(messages.book)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#25D366] to-[#1aa851] px-8 py-4 text-base font-extrabold text-white shadow-[0_8px_26px_rgba(37,211,102,0.4)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_34px_rgba(37,211,102,0.6)]"
           >
-            <WhatsAppIcon size={22} /> Book via WhatsApp
+            <WhatsAppIcon size={22} /> {buttons.whatsapp}
           </a>
           <a
             href={phoneHref}
             className="btn-gold inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-base font-extrabold shadow-gold-glow transition-all hover:-translate-y-0.5 hover:shadow-gold-glow-lg"
           >
-            <Phone size={20} /> Book via Call
+            <Phone size={20} /> {buttons.call}
           </a>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { ArrowRight, Users } from 'lucide-react'
-import { MESSAGES } from '@/content/messages'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
+import { withName } from '@/lib/utils/withName'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 // sparkle dots scattered along each wave (deterministic so they never jump between renders)
@@ -40,7 +40,7 @@ function GoldWave({ className, sparks, flip }: { className: string; sparks: type
 }
 
 export function Theatres() {
-  const { theatres } = useLanding()
+  const { buttons, messages, theatres } = useLanding()
   const { whatsappLink } = useContact()
   if (theatres.items.length === 0) return null
   return (
@@ -136,19 +136,19 @@ export function Theatres() {
                     </span>
                     <p className="text-white/60">
                       <span className="mr-2 font-display text-2xl font-black text-white">{t.guestsMin}–{t.guestsMax}</span>
-                      Guests
+                      {theatres.guestsLabel}
                     </p>
                   </div>
 
                   <a
-                    href={whatsappLink(MESSAGES.theatre(t.name))}
+                    href={whatsappLink(withName(messages.theatre, t.name))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Book ${t.name} via WhatsApp`}
+                    aria-label={`${buttons.whatsapp}: ${t.name}`}
                     className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-base font-black text-[#3d0a24] transition-all duration-300 hover:scale-105 hover:brightness-110 sm:w-auto"
                     style={{ background: 'linear-gradient(135deg,#c9a84c,#eed98a 50%,#c9a84c)', boxShadow: '0 8px 26px rgba(201,168,76,0.35)' }}
                   >
-                    <WhatsAppIcon size={20} /> Book via WhatsApp
+                    <WhatsAppIcon size={20} /> {buttons.whatsapp}
                   </a>
                 </div>
               </li>
@@ -158,7 +158,7 @@ export function Theatres() {
 
         <div className="mt-16 text-center">
           <a
-            href={whatsappLink(MESSAGES.allTheatres)}
+            href={whatsappLink(messages.allTheatres)}
             target="_blank"
             rel="noopener noreferrer"
             className="group/cta inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-base font-bold text-white shadow-[0_0_26px_rgba(245,199,106,0.35)] ring-1 ring-[#F5C76A]/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(245,199,106,0.55)]"

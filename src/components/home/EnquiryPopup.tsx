@@ -1,29 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { EnquiryForm } from '@/components/home/EnquiryBar'
+import { useLanding } from '@/features/landing/LandingProvider'
 
-const DELAY_MS = 15_000
 const SENT_KEY = 'bob-enquiry-sent'
 const SHOWN_KEY = 'bob-enquiry-shown'
 
 /**
- * Opens the enquiry form as a modal 15 seconds after the page loads, only once per visit.
+ * Opens the enquiry form as a modal some seconds after the page loads (set in the admin), only once per visit.
  * It does not come back after being closed, and never shows once an enquiry has been sent.
  */
 export function EnquiryPopup() {
+  const { enabled, delaySeconds } = useLanding().popup
   const [open, setOpen] = useState(false)
   const dialog = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (!enabled) return
     try {
       if (localStorage.getItem(SENT_KEY) === '1' || sessionStorage.getItem(SHOWN_KEY) === '1') return
     } catch { /* storage blocked: still show it */ }
     const t = setTimeout(() => {
       try { sessionStorage.setItem(SHOWN_KEY, '1') } catch { /* ignore */ }
       setOpen(true)
-    }, DELAY_MS)
+    }, delaySeconds * 1000)
     return () => clearTimeout(t)
-  }, [])
+  }, [enabled, delaySeconds])
 
   const close = useCallback(() => setOpen(false), [])
 

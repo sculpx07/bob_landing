@@ -12,6 +12,8 @@ import { loadEnv, type Plugin } from 'vite'
 const ID = 'virtual:landing-snapshot'
 const RESOLVED = `\0${ID}`
 const TIMEOUT_MS = 20_000
+/** Parts added after the first release: an API that does not send them yet is too old for this page. */
+const NEWEST_PARTS = ['branding', 'nav', 'buttons', 'messages', 'form', 'popup']
 
 interface Snapshot {
   seo: { title: string; description: string }
@@ -25,6 +27,8 @@ async function readSnapshot(apiUrl: string | undefined): Promise<Snapshot> {
     const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = (await res.json()) as Snapshot
+    const missing = NEWEST_PARTS.filter((part) => !(part in data))
+    if (missing.length) throw new Error(`the reply has no ${missing.join(', ')}; deploy bob-admin first`)
     // Google does not allow its reviews to be stored: the browser always loads them live
     return { ...data, reviews: { ...data.reviews, items: [] } }
   } catch (err) {

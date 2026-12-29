@@ -1,10 +1,9 @@
 import { CalendarDays, Moon, Phone, Sun } from 'lucide-react'
 import { Section } from '@/components/layout/PageShell'
+import { Logo } from '@/components/ui/Logo'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
-import { MESSAGES } from '@/content/messages'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
-import { LOGO_URL } from '@/lib/brand'
 
 const BULBS = 22
 /** the icon of each point, in order */
@@ -40,7 +39,7 @@ function Curtain({ side }: { side: 'left' | 'right' }) {
 }
 
 export function FinalCta() {
-  const { cta } = useLanding()
+  const { buttons, cta, messages } = useLanding()
   const { phoneHref, whatsappLink } = useContact()
   return (
     <Section>
@@ -87,14 +86,7 @@ export function FinalCta() {
 
         {/* content */}
         <div className="relative z-[4] mx-auto flex max-w-3xl flex-col items-center px-6 pb-16 pt-20 text-center sm:px-10 md:pb-20 md:pt-24">
-          <img
-            src={LOGO_URL}
-            alt="BOB Talkies"
-            width={160}
-            height={160}
-            loading="lazy"
-            className="cta-float mb-4 h-24 w-auto drop-shadow-[0_0_22px_rgba(245,199,106,0.55)] md:h-32"
-          />
+          <Logo lazy className="cta-float mb-4 h-24 w-auto drop-shadow-[0_0_22px_rgba(245,199,106,0.55)] md:h-32" />
           {cta.badge && <p className="mb-5 inline-flex items-center gap-2 rounded-md border-2 border-[#F5C76A] bg-[#2a0430]/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.35em] text-[#F5C76A] shadow-[0_0_18px_rgba(245,199,106,0.45)]">
             ★ {cta.badge} ★
           </p>}
@@ -119,18 +111,18 @@ export function FinalCta() {
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
-              href={whatsappLink(MESSAGES.book)}
+              href={whatsappLink(messages.book)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#25D366] to-[#1aa851] px-9 py-4 text-lg font-extrabold text-white shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-all hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(37,211,102,0.65)]"
             >
-              <WhatsAppIcon size={24} /> Book via WhatsApp
+              <WhatsAppIcon size={24} /> {buttons.whatsapp}
             </a>
             <a
               href={phoneHref}
               className="btn-gold inline-flex items-center justify-center gap-2.5 rounded-full px-9 py-4 text-lg font-extrabold shadow-gold-glow transition-all hover:-translate-y-1 hover:shadow-gold-glow-lg"
             >
-              <Phone size={22} /> Book via Call
+              <Phone size={22} /> {buttons.call}
             </a>
           </div>
 

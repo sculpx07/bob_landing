@@ -3,13 +3,12 @@ import { Phone } from 'lucide-react'
 import heroVideo from '@/assets/hero.mp4'
 import heroPoster from '@/assets/hero-poster.jpg'
 import { Button } from '@/components/ui/Button'
-import { MESSAGES } from '@/content/messages'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 export function Hero() {
-  const { hero } = useLanding()
+  const { buttons, hero, messages } = useLanding()
   const { phoneHref, whatsappLink } = useContact()
   return (
     <section id="top" className="relative isolate min-h-[100svh] flex items-center overflow-hidden">
@@ -45,10 +44,10 @@ export function Hero() {
 
         <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
           <Button asChild size="xl" variant="whatsapp">
-            <a href={whatsappLink(MESSAGES.book)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> Book via WhatsApp</a>
+            <a href={whatsappLink(messages.book)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> {buttons.whatsapp}</a>
           </Button>
           <Button asChild size="xl">
-            <a href={phoneHref}><Phone size={20} /> Book via Call</a>
+            <a href={phoneHref}><Phone size={20} /> {buttons.call}</a>
           </Button>
         </div>
 

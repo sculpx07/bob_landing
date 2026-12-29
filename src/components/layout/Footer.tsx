@@ -1,16 +1,16 @@
 import { Phone, MapPin } from 'lucide-react'
-import { LOGO_URL } from '@/lib/brand'
-import { MESSAGES } from '@/content/messages'
-import { NAV_LINKS } from '@/content/nav'
+import { Logo } from '@/components/ui/Logo'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
+import { useNavLinks } from '@/features/landing/useNavLinks'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { InstagramIcon } from '@/components/icons/InstagramIcon'
 import { FacebookIcon } from '@/components/icons/FacebookIcon'
 import { YoutubeIcon } from '@/components/icons/YoutubeIcon'
 
 export function Footer() {
-  const { footer } = useLanding()
+  const { footer, messages } = useLanding()
+  const navLinks = useNavLinks()
   const { address, facebookUrl, instagramUrl, mapUrl, phone, phoneHref, whatsappLink, youtubeUrl } = useContact()
   const year = new Date().getFullYear()
   const socials = [
@@ -24,17 +24,17 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-[260px_1fr_1fr] gap-10 mb-10">
           <div className="flex flex-col gap-5">
-            <img src={LOGO_URL} alt="BOB Talkies" className="h-20 w-auto self-start" />
+            <Logo className="h-20 w-auto self-start" />
             <p className="text-white/55 text-sm leading-relaxed max-w-[240px]">
               {footer.text}
             </p>
           </div>
 
           <div>
-            <h3 className="text-white font-bold text-base uppercase tracking-wider mb-2">Explore</h3>
+            <h3 className="text-white font-bold text-base uppercase tracking-wider mb-2">{footer.menuTitle}</h3>
             <div className="w-8 h-0.5 bg-[#c9a84c] mb-4 rounded-full" />
             <ul className="space-y-2.5">
-              {NAV_LINKS.map((l) => (
+              {navLinks.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="text-sm text-white/55 hover:text-white transition-colors">{l.label}</a>
                 </li>
@@ -43,16 +43,16 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-white font-bold text-base uppercase tracking-wider mb-2">Contact</h3>
+            <h3 className="text-white font-bold text-base uppercase tracking-wider mb-2">{footer.contactTitle}</h3>
             <div className="w-8 h-0.5 bg-[#c9a84c] mb-4 rounded-full" />
             <div className="space-y-2.5 text-sm text-white/55">
               <a href={phoneHref} className="flex items-center gap-2 hover:text-white transition-colors">
                 <Phone size={13} className="text-[#c9a84c] shrink-0" />
                 {phone}
               </a>
-              <a href={whatsappLink(MESSAGES.general)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={whatsappLink(messages.general)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
                 <WhatsAppIcon size={13} className="text-[#c9a84c] shrink-0" />
-                WhatsApp Us
+                {footer.whatsappText}
               </a>
               <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white transition-colors">
                 <MapPin size={13} className="text-[#c9a84c] shrink-0 mt-0.5" />
@@ -71,7 +71,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-5 text-xs text-white/40 text-center">
-          © {year} BOB Talkies. All rights reserved.
+          © {year} {footer.copyright}
         </div>
       </div>
     </footer>

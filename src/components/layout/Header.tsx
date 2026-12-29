@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
 import { MapPin, Menu, Phone, X } from 'lucide-react'
-import { LOGO_URL } from '@/lib/brand'
-import { MESSAGES } from '@/content/messages'
-import { NAV_LINKS } from '@/content/nav'
+import { Logo } from '@/components/ui/Logo'
+import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
+import { useNavLinks } from '@/features/landing/useNavLinks'
 import { cn } from '@/lib/utils/cn'
 import { Button } from '@/components/ui/Button'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 export function Header() {
+  const { buttons, messages } = useLanding()
+  const navLinks = useNavLinks()
   const { city, mapUrl, phone, phoneHref, whatsappLink } = useContact()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -39,11 +41,11 @@ export function Header() {
       </div>
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-20 md:h-24 flex items-center justify-between">
         <a href="#top" aria-label="BOB Talkies home">
-          <img src={LOGO_URL} alt="BOB Talkies" className="h-14 md:h-20 w-auto" />
+          <Logo className="h-14 md:h-20 w-auto" />
         </a>
 
         <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
-          {NAV_LINKS.map((l) => (
+          {navLinks.map((l) => (
             <a key={l.href} href={l.href} className="text-sm text-white/75 hover:text-gold-400 transition-colors">
               {l.label}
             </a>
@@ -52,12 +54,12 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <Button asChild size="md" variant="whatsapp" className="hidden sm:inline-flex">
-            <a href={whatsappLink(MESSAGES.book)} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={16} /> Book via WhatsApp
+            <a href={whatsappLink(messages.book)} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon size={16} /> {buttons.whatsapp}
             </a>
           </Button>
           <Button asChild size="md" className="hidden md:inline-flex">
-            <a href={phoneHref}><Phone size={16} /> Book via Call</a>
+            <a href={phoneHref}><Phone size={16} /> {buttons.call}</a>
           </Button>
           <button
             type="button"
@@ -73,18 +75,18 @@ export function Header() {
 
       {open && (
         <nav className="lg:hidden px-4 pb-5 flex flex-col gap-1" aria-label="Mobile">
-          {NAV_LINKS.map((l) => (
+          {navLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 text-white/85 border-b border-white/10">
               {l.label}
             </a>
           ))}
           <Button asChild size="lg" variant="whatsapp" fullWidth className="mt-4">
-            <a href={whatsappLink(MESSAGES.book)} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={18} /> Book via WhatsApp
+            <a href={whatsappLink(messages.book)} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon size={18} /> {buttons.whatsapp}
             </a>
           </Button>
           <Button asChild size="lg" fullWidth className="mt-2">
-            <a href={phoneHref}><Phone size={18} /> Book via Call</a>
+            <a href={phoneHref}><Phone size={18} /> {buttons.call}</a>
           </Button>
         </nav>
       )}

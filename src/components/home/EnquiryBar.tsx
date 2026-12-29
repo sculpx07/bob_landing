@@ -5,18 +5,16 @@ import { enquiryMessage, saveEnquiry, type Enquiry } from '@/features/enquiry/en
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
 
-const COUNTRY_CODES = ['+91', '+1', '+44', '+971', '+65', '+61']
-const OTHER_EVENT = { id: 'other', label: 'Other' }
-
 // dark, glassy inputs with a gold focus ring, the same look as the rest of the site
 const input =
   'w-full h-12 rounded-xl border border-white/20 bg-white/10 px-4 text-[15px] text-white placeholder:text-white/55 ' +
   'transition-colors focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/40 [color-scheme:dark]'
 
+/** Every field of the form is required. */
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/65">{label}</span>
+      <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/65">{label} *</span>
       {children}
     </label>
   )
@@ -36,11 +34,11 @@ const today = () => new Date().toLocaleDateString('en-CA')
 export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'popup'; onSent?: () => void }) {
   const headingId = useId()
   const popup = variant === 'popup'
-  const { enquiry: copy, celebrations } = useLanding()
+  const { enquiry: heading, form: copy, messages, celebrations } = useLanding()
   const { whatsappLink } = useContact()
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
-  const events = [...celebrations.items, OTHER_EVENT]
+  const events = [...celebrations.items, { id: 'other', label: copy.otherEvent }]
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -64,9 +62,9 @@ export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'po
     setSent(false)
     saveEnquiry(enquiry).then(() => setSent(true)).catch((err: unknown) => {
       console.error('Could not save the enquiry:', err)
-      setError('We could not save your enquiry. Please send us the WhatsApp message, or call us.')
+      setError(copy.failureText)
     })
-    window.open(whatsappLink(enquiryMessage(enquiry)), '_blank', 'noopener,noreferrer')
+    window.open(whatsappLink(enquiryMessage(messages.enquiry, copy, enquiry)), '_blank', 'noopener,noreferrer')
     onSent?.()
   }
 
@@ -78,58 +76,58 @@ export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'po
       className={popup ? 'p-6 sm:p-8' : 'mx-auto max-w-5xl rounded-3xl border border-gold-400/40 bg-gradient-to-br from-white/[0.14] to-white/[0.05] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.45),0_0_30px_rgba(245,199,106,0.12)] backdrop-blur-xl md:p-8'}
     >
         <div className="mb-6 text-center">
-          <p className="text-gold-400 text-xs font-medium tracking-[0.3em] uppercase mb-2">{copy.eyebrow}</p>
+          <p className="text-gold-400 text-xs font-medium tracking-[0.3em] uppercase mb-2">{heading.eyebrow}</p>
           <h2 id={headingId} className="font-display text-2xl md:text-3xl font-bold text-white">
-            {copy.title} <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">{copy.titleHighlight}</span>
+            {heading.title} <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">{heading.titleHighlight}</span>
           </h2>
         </div>
 
         <div className={`grid grid-cols-1 gap-4 ${popup ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}>
-          <Field label="Name *">
-            <input name="name" type="text" placeholder="Your name" autoComplete="name" required className={input} />
+          <Field label={copy.nameLabel}>
+            <input name="name" type="text" placeholder={copy.namePlaceholder} autoComplete="name" required className={input} />
           </Field>
 
-          <Field label="Phone *">
+          <Field label={copy.phoneLabel}>
             <div className="flex gap-2">
-              <select name="code" aria-label="Country code" defaultValue="+91" className={`${input} !w-[88px] shrink-0 !px-2`}>
-                {COUNTRY_CODES.map((c) => <option key={c} value={c} className="bg-[#2a0430]">{c}</option>)}
+              <select name="code" aria-label="Country code" defaultValue={copy.countryCodes[0]} className={`${input} !w-[88px] shrink-0 !px-2`}>
+                {copy.countryCodes.map((c) => <option key={c} value={c} className="bg-[#2a0430]">{c}</option>)}
               </select>
-              <input name="phone" type="tel" inputMode="tel" placeholder="Phone number" autoComplete="tel-national" required className={input} />
+              <input name="phone" type="tel" inputMode="tel" placeholder={copy.phonePlaceholder} autoComplete="tel-national" required className={input} />
             </div>
           </Field>
 
-          <Field label="Email *">
-            <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required className={input} />
+          <Field label={copy.emailLabel}>
+            <input name="email" type="email" placeholder={copy.emailPlaceholder} autoComplete="email" required className={input} />
           </Field>
 
-          <Field label="Event *">
+          <Field label={copy.eventLabel}>
             <select name="event" defaultValue="" required className={`${input} appearance-auto`}>
-              <option value="" disabled className="bg-[#2a0430]">Select event</option>
+              <option value="" disabled className="bg-[#2a0430]">{copy.eventPlaceholder}</option>
               {events.map((e) => <option key={e.id} value={e.id} className="bg-[#2a0430]">{e.label}</option>)}
             </select>
           </Field>
 
-          <Field label="Date *">
+          <Field label={copy.dateLabel}>
             <input name="date" type="date" min={today()} required className={input} />
           </Field>
 
           <div className={`flex items-end ${popup ? 'sm:col-span-2' : ''}`}>
             <Button type="submit" size="lg" fullWidth className="h-12 rounded-xl">
-              Send Enquiry <Send size={16} aria-hidden="true" />
+              {copy.buttonText} <Send size={16} aria-hidden="true" />
             </Button>
           </div>
         </div>
 
         <label className="mt-4 flex items-center justify-center gap-2 text-sm text-white/70">
           <input name="consentWhatsapp" type="checkbox" className="h-4 w-4 rounded border-white/30 bg-white/10 text-gold-400 focus:ring-gold-400/40" />
-          Send me updates on WhatsApp
+          {copy.consentText}
         </label>
         {/* honeypot: hidden from people, filled by bots */}
         <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
         {error && <p role="alert" className="mt-4 text-center text-sm text-[#ffb4b4]">{error}</p>}
-        {sent && <p role="status" className="mt-4 text-center text-sm font-semibold text-gold-400">Thank you! We have your enquiry and will get back to you soon.</p>}
-        <p className="mt-4 text-center text-xs text-white/50">{copy.note}</p>
+        {sent && <p role="status" className="mt-4 text-center text-sm font-semibold text-gold-400">{copy.successText}</p>}
+        <p className="mt-4 text-center text-xs text-white/50">{heading.note}</p>
     </form>
   )
 }

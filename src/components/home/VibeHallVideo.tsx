@@ -1,7 +1,6 @@
 import { Section } from '@/components/layout/PageShell'
 import { VideoLightbox } from '@/components/ui/VideoLightbox'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
-import { MESSAGES } from '@/content/messages'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
 import builtInVideo from '@/assets/vibe_vdio.mp4'
@@ -52,7 +51,7 @@ function Pattern() {
 }
 
 export function VibeHallVideo() {
-  const { vibeHall } = useLanding()
+  const { buttons, messages, vibeHall } = useLanding()
   const { whatsappLink } = useContact()
   const video = vibeHall.video || builtInVideo
   return (
@@ -95,21 +94,21 @@ export function VibeHallVideo() {
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href={whatsappLink(MESSAGES.vibeHall)}
+              href={whatsappLink(messages.vibeHall)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-black text-[#3d0a24] transition-all hover:brightness-110 hover:scale-105"
               style={{ background: 'linear-gradient(135deg,#c9a84c,#eed98a 50%,#c9a84c)' }}
             >
-              <WhatsAppIcon size={16} /> Book via WhatsApp
+              <WhatsAppIcon size={16} /> {buttons.whatsapp}
             </a>
             <a
-              href={whatsappLink(MESSAGES.vibeHallGroup)}
+              href={whatsappLink(messages.vibeHallGroup)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white/80 hover:bg-white/10 transition-colors"
             >
-              <WhatsAppIcon size={14} /> Enquire for Group Events
+              <WhatsAppIcon size={14} /> {vibeHall.groupButtonText}
             </a>
           </div>
         </div>
