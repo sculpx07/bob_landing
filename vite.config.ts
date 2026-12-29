@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
+import { landingSnapshot } from './build/landing-snapshot.ts'
 
 /**
  * Project folder with its real on-disk casing. On Windows the folder can be opened as
@@ -13,7 +14,7 @@ const ROOT = fs.realpathSync.native(__dirname)
 
 export default defineConfig({
   root: ROOT,
-  plugins: [react()],
+  plugins: [react(), landingSnapshot()],
   resolve: {
     alias: {
       '@': path.join(ROOT, 'src'),

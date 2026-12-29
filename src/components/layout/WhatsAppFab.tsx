@@ -1,13 +1,15 @@
 import { Phone } from 'lucide-react'
-import { SITE, whatsappLink } from '@/content/site'
+import { MESSAGES } from '@/content/messages'
+import { useContact } from '@/features/landing/useContact'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 export function WhatsAppFab() {
+  const { phoneHref, whatsappLink } = useContact()
   return (
     <>
       {/* call button: mobile only, stacked just above the WhatsApp button */}
       <a
-        href={SITE.phone.href}
+        href={phoneHref}
         aria-label="Call us"
         className="md:hidden fixed bottom-[5.5rem] right-5 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#FFE3A0] via-[#F5C76A] to-[#C9953A] text-[#2a0430] flex items-center justify-center shadow-lg shadow-[#F5C76A]/40 transition-transform active:scale-95"
       >
@@ -15,7 +17,7 @@ export function WhatsAppFab() {
       </a>
 
       <a
-        href={whatsappLink()}
+        href={whatsappLink(MESSAGES.general)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"

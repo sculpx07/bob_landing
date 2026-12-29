@@ -1,8 +1,12 @@
-import { Phone } from 'lucide-react'
-import { STEPS } from '@/content/landing'
-import { BOOK_MESSAGE, SITE, whatsappLink } from '@/content/site'
+import { CalendarDays, Film, PartyPopper, Phone } from 'lucide-react'
+import { MESSAGES } from '@/content/messages'
+import { useLanding } from '@/features/landing/LandingProvider'
+import { useContact } from '@/features/landing/useContact'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { cn } from '@/lib/utils/cn'
+
+/** the icon of each step, in order */
+const STEP_ICONS = [Film, CalendarDays, PartyPopper]
 
 const PALETTE = ['#F5C76A', '#ff9bb8', '#a78bfa', '#34d399', '#ffffff', '#E8A83E']
 
@@ -66,8 +70,9 @@ function PartyBackdrop() {
   )
 }
 
-
 export function HowItWorks() {
+  const { steps } = useLanding()
+  const { phoneHref, whatsappLink } = useContact()
   return (
     <section id="how-it-works" className="relative scroll-mt-36 overflow-hidden py-20 md:py-28">
       <style>{`
@@ -84,19 +89,20 @@ export function HowItWorks() {
       <div className="relative mx-auto max-w-6xl px-4 md:px-6">
         <div className="mx-auto mb-14 max-w-3xl text-center md:mb-20">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" /> How it works
+            <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" /> {steps.eyebrow}
           </p>
           <h2 className="font-display text-3xl font-bold leading-[1.1] text-white md:text-5xl">
-            Three simple steps to your{' '}
-            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">big celebration</span>
+            {steps.title}{' '}
+            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">{steps.titleHighlight}</span>
           </h2>
         </div>
 
         <ol className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-14">
-          {STEPS.map(({ icon: Icon, title, text }, i) => {
-            const last = i === STEPS.length - 1
+          {steps.items.map(({ title, text }, i) => {
+            const Icon = STEP_ICONS[i % STEP_ICONS.length]
+            const last = i === steps.items.length - 1
             return (
-              <li key={title} className="relative">
+              <li key={i} className="relative">
                 <div
                   className={cn(
                     'relative flex h-full flex-col text-center shadow-[0_18px_44px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-2',
@@ -115,7 +121,7 @@ export function HowItWorks() {
                 </div>
 
                 {/* desktop: a dotted, winding trail from this card to the next */}
-                {i < STEPS.length - 1 && (
+                {!last && (
                   <svg aria-hidden="true" viewBox="0 0 56 48" preserveAspectRatio="none" className="absolute left-full top-[34%] z-0 hidden h-12 w-14 overflow-visible md:block">
                     <circle cx="0" cy="24" r="4" fill="#F5C76A" />
                     <path
@@ -132,7 +138,7 @@ export function HowItWorks() {
                   </svg>
                 )}
                 {/* phones: a dotted trail down to the next card */}
-                {i < STEPS.length - 1 && (
+                {!last && (
                   <span aria-hidden="true" className="absolute left-1/2 top-full block h-8 -translate-x-1/2 border-l-[3px] border-dotted border-gold-400/70 md:hidden" />
                 )}
               </li>
@@ -142,7 +148,7 @@ export function HowItWorks() {
 
         <div className="mt-14 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-16">
           <a
-            href={whatsappLink(BOOK_MESSAGE)}
+            href={whatsappLink(MESSAGES.book)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#25D366] to-[#1aa851] px-8 py-4 text-base font-extrabold text-white shadow-[0_8px_26px_rgba(37,211,102,0.4)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_34px_rgba(37,211,102,0.6)]"
@@ -150,7 +156,7 @@ export function HowItWorks() {
             <WhatsAppIcon size={22} /> Book via WhatsApp
           </a>
           <a
-            href={SITE.phone.href}
+            href={phoneHref}
             className="btn-gold inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-base font-extrabold shadow-gold-glow transition-all hover:-translate-y-0.5 hover:shadow-gold-glow-lg"
           >
             <Phone size={20} /> Book via Call

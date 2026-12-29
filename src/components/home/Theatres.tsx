@@ -1,7 +1,7 @@
 import { ArrowRight, Users } from 'lucide-react'
-import { THEATRES } from '@/content/landing'
-import { THEATRE_THEMES } from '@/content/theatreThemes'
-import { whatsappLink } from '@/content/site'
+import { MESSAGES } from '@/content/messages'
+import { useLanding } from '@/features/landing/LandingProvider'
+import { useContact } from '@/features/landing/useContact'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 // sparkle dots scattered along each wave (deterministic so they never jump between renders)
@@ -40,6 +40,9 @@ function GoldWave({ className, sparks, flip }: { className: string; sparks: type
 }
 
 export function Theatres() {
+  const { theatres } = useLanding()
+  const { whatsappLink } = useContact()
+  if (theatres.items.length === 0) return null
   return (
     <section id="theatres" className="relative scroll-mt-36 overflow-hidden py-14 md:py-20" aria-labelledby="featured-theatres-heading">
       <style>{`
@@ -56,19 +59,19 @@ export function Theatres() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 md:px-6">
         <div className="text-center">
           <h2 id="featured-theatres-heading" className="font-display text-3xl font-black leading-[1.08] tracking-tight text-white md:text-5xl">
-            Explore Our Private{' '}
-            <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">Theatres</span>
+            {theatres.title}{' '}
+            <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">{theatres.titleHighlight}</span>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-white/90">
-            Find unique theatres. Perfect for every celebration.
+            {theatres.subtitle}
           </p>
         </div>
 
         {/* One theatre per row, photo and copy swapping sides; each row glows in its theme colour */}
         <ul className="mt-14 flex flex-col gap-16 md:mt-20 md:gap-24">
-          {THEATRES.map((t, i) => {
-            const theme = THEATRE_THEMES[t.id]
-            const accent = theme?.accent ?? '#F5C76A'
+          {theatres.items.map((t, i) => {
+            const { theme } = t
+            const accent = theme.color
             const flip = i % 2 === 1
             return (
               <li key={t.id} className="group relative grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-0">
@@ -90,12 +93,14 @@ export function Theatres() {
                     className="relative aspect-[16/10] overflow-hidden rounded-[2rem]"
                     style={{ boxShadow: `0 30px 70px rgba(0,0,0,0.55), 0 0 45px ${accent}40` }}
                   >
-                    <img
-                      src={t.image}
-                      alt={`${t.name} private theatre`}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    {t.image && (
+                      <img
+                        src={t.image}
+                        alt={`${t.name} private theatre`}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#1a0220]/60 via-transparent to-transparent" />
                   </div>
                 </div>
@@ -117,7 +122,7 @@ export function Theatres() {
                     {String(i + 1).padStart(2, '0')}
                   </span>
 
-                  {theme && (
+                  {theme.name && (
                     <p className="relative max-w-[75%] text-xs font-bold uppercase tracking-[0.18em]" style={{ color: accent }}>
                       {theme.emoji} {theme.name}
                     </p>
@@ -125,20 +130,18 @@ export function Theatres() {
                   <h3 className="relative mt-3 font-display text-4xl font-black leading-tight text-white md:text-5xl">{t.name}</h3>
                   <div aria-hidden="true" className="mt-4 h-1 w-16 rounded-full transition-all duration-500 group-hover:w-28" style={{ background: accent }} />
 
-                  {t.guests && (
-                    <div className="mt-5 flex items-center gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ background: `${accent}22`, border: `1px solid ${accent}55` }}>
-                        <Users size={18} style={{ color: accent }} aria-hidden="true" />
-                      </span>
-                      <p className="text-white/60">
-                        <span className="mr-2 font-display text-2xl font-black text-white">{t.guests[0]}–{t.guests[1]}</span>
-                        Guests
-                      </p>
-                    </div>
-                  )}
+                  <div className="mt-5 flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ background: `${accent}22`, border: `1px solid ${accent}55` }}>
+                      <Users size={18} style={{ color: accent }} aria-hidden="true" />
+                    </span>
+                    <p className="text-white/60">
+                      <span className="mr-2 font-display text-2xl font-black text-white">{t.guestsMin}–{t.guestsMax}</span>
+                      Guests
+                    </p>
+                  </div>
 
                   <a
-                    href={whatsappLink(`Hi! I'd like to book the ${t.name} theatre.`)}
+                    href={whatsappLink(MESSAGES.theatre(t.name))}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Book ${t.name} via WhatsApp`}
@@ -155,13 +158,13 @@ export function Theatres() {
 
         <div className="mt-16 text-center">
           <a
-            href={whatsappLink('Hi! Please share photos and prices of your theatres.')}
+            href={whatsappLink(MESSAGES.allTheatres)}
             target="_blank"
             rel="noopener noreferrer"
             className="group/cta inline-flex items-center gap-2.5 rounded-full px-8 py-3.5 text-base font-bold text-white shadow-[0_0_26px_rgba(245,199,106,0.35)] ring-1 ring-[#F5C76A]/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(245,199,106,0.55)]"
             style={{ background: 'linear-gradient(120deg, #E8A83E 0%, #C1604A 48%, #87004F 100%)' }}
           >
-            Explore All Theatres <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
+            {theatres.buttonText} <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
           </a>
         </div>
       </div>

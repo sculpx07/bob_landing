@@ -1,3 +1,4 @@
+import { useLanding } from '@/features/landing/LandingProvider'
 import { PageShell } from '@/components/layout/PageShell'
 import { Seo } from '@/components/seo/Seo'
 import { SectionReveal } from '@/components/home/SectionReveal'
@@ -12,19 +13,17 @@ import { GoogleReviews } from '@/components/home/GoogleReviews'
 import { FinalCta } from '@/components/home/FinalCta'
 
 export default function HomePage() {
+  const { seo, vibeHall, reviews } = useLanding()
   return (
     <PageShell>
-      <Seo
-        title="BOB Talkies — Premium Private Theatre in Hyderabad"
-        description="Book a private theatre in Hyderabad for birthdays, anniversaries, proposals and every celebration. 4K projection, Dolby Atmos, in-house decoration and more."
-      />
+      <Seo title={seo.title} description={seo.description} ogImage={seo.image} />
       <Hero />
       <EnquiryBar />
-      <SectionReveal style="rise"><VibeHallVideo /></SectionReveal>
+      {vibeHall.enabled && <SectionReveal style="rise"><VibeHallVideo /></SectionReveal>}
       <SectionReveal style="curtain"><Theatres /></SectionReveal>
       <SectionReveal style="rise"><Celebrations /></SectionReveal>
       <SectionReveal style="unfold"><HowItWorks /></SectionReveal>
-      <SectionReveal style="rise"><GoogleReviews /></SectionReveal>
+      {reviews.enabled && reviews.items.length > 0 && <SectionReveal style="rise"><GoogleReviews /></SectionReveal>}
       <SectionReveal style="zoom"><FinalCta /></SectionReveal>
       <EnquiryPopup />
     </PageShell>

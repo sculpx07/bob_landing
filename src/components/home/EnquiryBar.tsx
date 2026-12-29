@@ -1,10 +1,12 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { EVENT_TYPES } from '@/content/landing'
-import { whatsappLink } from '@/content/site'
+import { enquiryMessage, saveEnquiry, type Enquiry } from '@/features/enquiry/enquiry'
+import { useLanding } from '@/features/landing/LandingProvider'
+import { useContact } from '@/features/landing/useContact'
 
 const COUNTRY_CODES = ['+91', '+1', '+44', '+971', '+65', '+61']
+const OTHER_EVENT = { id: 'other', label: 'Other' }
 
 // dark, glassy inputs with a gold focus ring, the same look as the rest of the site
 const input =
@@ -20,14 +22,25 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-/** "dd-mm-yyyy" for the message, from the date input's yyyy-mm-dd */
-const prettyDate = (iso: string) => (iso ? iso.split('-').reverse().join('-') : '')
+/** The full number, or null when it cannot be right (the same rule as the API). */
+function toMobile(code: string, phone: string) {
+  const digits = phone.replace(/\D/g, '').replace(/^0+/, '')
+  const mobile = `${code}${digits}`
+  return (code === '+91' ? /^\+91[6-9]\d{9}$/ : /^\+\d{8,15}$/).test(mobile) ? mobile : null
+}
+
+/** Today as yyyy-mm-dd, in the visitor's time zone. */
+const today = () => new Date().toLocaleDateString('en-CA')
 
 /** The enquiry form. "bar" is the wide card on the page, "popup" is the stacked version inside the modal. */
 export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'popup'; onSent?: () => void }) {
   const headingId = useId()
   const popup = variant === 'popup'
+  const { enquiry: copy, celebrations } = useLanding()
+  const { whatsappLink } = useContact()
   const [error, setError] = useState('')
+  const [sent, setSent] = useState(false)
+  const events = [...celebrations.items, OTHER_EVENT]
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -35,23 +48,25 @@ export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'po
     const get = (k: string) => String(data.get(k) ?? '').trim()
     const name = get('name')
     const email = get('email')
-    const phone = get('phone')
-    const phoneDigits = phone.replace(/\D/g, '')
-    if (!name) return setError('Please enter your name.')
-    if (phoneDigits.length < 7 || phoneDigits.length > 15) return setError('Please enter a valid phone number.')
+    const mobile = toMobile(get('code'), get('phone'))
+    const event = events.find((x) => x.id === get('event'))
+    const date = get('date')
+    if (name.length < 2) return setError('Please enter your name.')
+    if (!mobile) return setError('Please enter a valid phone number.')
     if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Please enter a valid email address.')
-    if (!get('event')) return setError('Please select an event.')
-    if (!get('date')) return setError('Please pick a date.')
+    if (!event) return setError('Please select an event.')
+    if (!date) return setError('Please pick a date.')
+    if (date < today()) return setError('Please pick a date from today onwards.')
     setError('')
-    const lines = [
-      "Hi! I'd like to enquire about a celebration at BOB Talkies.",
-      `Name: ${name}`,
-      `Phone: ${get('code')} ${phone}`,
-      `Event: ${get('event')}`,
-      `Date: ${prettyDate(get('date'))}`,
-      `Email: ${email}`,
-    ].filter(Boolean)
-    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
+
+    const enquiry: Enquiry = { name, mobile, email, event, date, consentWhatsapp: data.has('consentWhatsapp'), website: get('website') }
+    // WhatsApp must open during the click itself, or browsers block it: the enquiry is saved at the same time
+    setSent(false)
+    saveEnquiry(enquiry).then(() => setSent(true)).catch((err: unknown) => {
+      console.error('Could not save the enquiry:', err)
+      setError('We could not save your enquiry. Please send us the WhatsApp message, or call us.')
+    })
+    window.open(whatsappLink(enquiryMessage(enquiry)), '_blank', 'noopener,noreferrer')
     onSent?.()
   }
 
@@ -63,9 +78,9 @@ export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'po
       className={popup ? 'p-6 sm:p-8' : 'mx-auto max-w-5xl rounded-3xl border border-gold-400/40 bg-gradient-to-br from-white/[0.14] to-white/[0.05] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.45),0_0_30px_rgba(245,199,106,0.12)] backdrop-blur-xl md:p-8'}
     >
         <div className="mb-6 text-center">
-          <p className="text-gold-400 text-xs font-medium tracking-[0.3em] uppercase mb-2">Plan your celebration</p>
+          <p className="text-gold-400 text-xs font-medium tracking-[0.3em] uppercase mb-2">{copy.eyebrow}</p>
           <h2 id={headingId} className="font-display text-2xl md:text-3xl font-bold text-white">
-            Tell us about your <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">special day</span>
+            {copy.title} <span className="bg-gradient-to-r from-[#F5C76A] via-[#E8A83E] to-[#F5C76A] bg-clip-text text-transparent">{copy.titleHighlight}</span>
           </h2>
         </div>
 
@@ -90,12 +105,12 @@ export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'po
           <Field label="Event *">
             <select name="event" defaultValue="" required className={`${input} appearance-auto`}>
               <option value="" disabled className="bg-[#2a0430]">Select event</option>
-              {EVENT_TYPES.map((t) => <option key={t} value={t} className="bg-[#2a0430]">{t}</option>)}
+              {events.map((e) => <option key={e.id} value={e.id} className="bg-[#2a0430]">{e.label}</option>)}
             </select>
           </Field>
 
           <Field label="Date *">
-            <input name="date" type="date" required className={input} />
+            <input name="date" type="date" min={today()} required className={input} />
           </Field>
 
           <div className={`flex items-end ${popup ? 'sm:col-span-2' : ''}`}>
@@ -105,8 +120,16 @@ export function EnquiryForm({ variant = 'bar', onSent }: { variant?: 'bar' | 'po
           </div>
         </div>
 
+        <label className="mt-4 flex items-center justify-center gap-2 text-sm text-white/70">
+          <input name="consentWhatsapp" type="checkbox" className="h-4 w-4 rounded border-white/30 bg-white/10 text-gold-400 focus:ring-gold-400/40" />
+          Send me updates on WhatsApp
+        </label>
+        {/* honeypot: hidden from people, filled by bots */}
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
         {error && <p role="alert" className="mt-4 text-center text-sm text-[#ffb4b4]">{error}</p>}
-        <p className="mt-4 text-center text-xs text-white/50">We will reply on WhatsApp with slots and pricing.</p>
+        {sent && <p role="status" className="mt-4 text-center text-sm font-semibold text-gold-400">Thank you! We have your enquiry and will get back to you soon.</p>}
+        <p className="mt-4 text-center text-xs text-white/50">{copy.note}</p>
     </form>
   )
 }

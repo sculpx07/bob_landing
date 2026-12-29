@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { MapPin, Menu, Phone, X } from 'lucide-react'
 import { LOGO_URL } from '@/lib/brand'
-import { BOOK_MESSAGE, NAV_LINKS, SITE, whatsappLink } from '@/content/site'
+import { MESSAGES } from '@/content/messages'
+import { NAV_LINKS } from '@/content/nav'
+import { useContact } from '@/features/landing/useContact'
 import { cn } from '@/lib/utils/cn'
 import { Button } from '@/components/ui/Button'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 
 export function Header() {
+  const { city, mapUrl, phone, phoneHref, whatsappLink } = useContact()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -26,11 +29,11 @@ export function Header() {
     >
       <div className="bg-gold-gradient text-[#2a0430]">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-9 flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold">
-          <a href={SITE.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:underline underline-offset-2" aria-label={`Open BOB Talkies in Google Maps (${SITE.location})`}>
-            <MapPin size={15} aria-hidden="true" /> {SITE.location}
+          <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:underline underline-offset-2" aria-label={`Open BOB Talkies in Google Maps (${city})`}>
+            <MapPin size={15} aria-hidden="true" /> {city}
           </a>
-          <a href={SITE.phone.href} className="flex items-center gap-1.5 hover:underline underline-offset-2" aria-label={`Call us on ${SITE.phone.display}`}>
-            <Phone size={15} aria-hidden="true" /> {SITE.phone.display}
+          <a href={phoneHref} className="flex items-center gap-1.5 hover:underline underline-offset-2" aria-label={`Call us on ${phone}`}>
+            <Phone size={15} aria-hidden="true" /> {phone}
           </a>
         </div>
       </div>
@@ -49,12 +52,12 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <Button asChild size="md" variant="whatsapp" className="hidden sm:inline-flex">
-            <a href={whatsappLink(BOOK_MESSAGE)} target="_blank" rel="noopener noreferrer">
+            <a href={whatsappLink(MESSAGES.book)} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={16} /> Book via WhatsApp
             </a>
           </Button>
           <Button asChild size="md" className="hidden md:inline-flex">
-            <a href={SITE.phone.href}><Phone size={16} /> Book via Call</a>
+            <a href={phoneHref}><Phone size={16} /> Book via Call</a>
           </Button>
           <button
             type="button"
@@ -76,12 +79,12 @@ export function Header() {
             </a>
           ))}
           <Button asChild size="lg" variant="whatsapp" fullWidth className="mt-4">
-            <a href={whatsappLink(BOOK_MESSAGE)} target="_blank" rel="noopener noreferrer">
+            <a href={whatsappLink(MESSAGES.book)} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={18} /> Book via WhatsApp
             </a>
           </Button>
           <Button asChild size="lg" fullWidth className="mt-2">
-            <a href={SITE.phone.href}><Phone size={18} /> Book via Call</a>
+            <a href={phoneHref}><Phone size={18} /> Book via Call</a>
           </Button>
         </nav>
       )}

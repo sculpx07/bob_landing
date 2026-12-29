@@ -1,10 +1,14 @@
 import { CalendarDays, Moon, Phone, Sun } from 'lucide-react'
 import { Section } from '@/components/layout/PageShell'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
-import { BOOK_MESSAGE, SITE, whatsappLink } from '@/content/site'
+import { MESSAGES } from '@/content/messages'
+import { useLanding } from '@/features/landing/LandingProvider'
+import { useContact } from '@/features/landing/useContact'
 import { LOGO_URL } from '@/lib/brand'
 
 const BULBS = 22
+/** the icon of each point, in order */
+const POINT_ICONS = [Sun, Moon, CalendarDays]
 
 // velvet folds: alternating light/dark vertical stripes
 const VELVET =
@@ -36,6 +40,8 @@ function Curtain({ side }: { side: 'left' | 'right' }) {
 }
 
 export function FinalCta() {
+  const { cta } = useLanding()
+  const { phoneHref, whatsappLink } = useContact()
   return (
     <Section>
       <style>{`
@@ -89,27 +95,23 @@ export function FinalCta() {
             loading="lazy"
             className="cta-float mb-4 h-24 w-auto drop-shadow-[0_0_22px_rgba(245,199,106,0.55)] md:h-32"
           />
-          <p className="mb-5 inline-flex items-center gap-2 rounded-md border-2 border-[#F5C76A] bg-[#2a0430]/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.35em] text-[#F5C76A] shadow-[0_0_18px_rgba(245,199,106,0.45)]">
-            ★ Now booking ★
-          </p>
+          {cta.badge && <p className="mb-5 inline-flex items-center gap-2 rounded-md border-2 border-[#F5C76A] bg-[#2a0430]/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.35em] text-[#F5C76A] shadow-[0_0_18px_rgba(245,199,106,0.45)]">
+            ★ {cta.badge} ★
+          </p>}
           <h2 className="font-display text-3xl font-extrabold leading-[1.08] text-white md:text-5xl">
-            Ready to make it a{' '}
-            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">celebration to remember?</span>
+            {cta.title}{' '}
+            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">{cta.titleHighlight}</span>
           </h2>
           <p className="mt-4 max-w-xl text-base text-white/75 md:text-lg">
-            Weekend slots fill up fast. Pick your date and time and we will take care of the rest.
+            {cta.text}
           </p>
 
           <ul className="mt-6 flex flex-wrap justify-center gap-2.5" aria-label="Slots">
-            {[
-              [Sun, 'Day slots'],
-              [Moon, 'Night slots'],
-              [CalendarDays, 'Weekends fill fast'],
-            ].map(([Icon, text]) => {
-              const I = Icon as typeof Sun
+            {cta.points.map((text, i) => {
+              const Icon = POINT_ICONS[i % POINT_ICONS.length]
               return (
-                <li key={text as string} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur">
-                  <I size={16} className="text-[#F5C76A]" aria-hidden="true" /> {text as string}
+                <li key={text} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur">
+                  <Icon size={16} className="text-[#F5C76A]" aria-hidden="true" /> {text}
                 </li>
               )
             })}
@@ -117,7 +119,7 @@ export function FinalCta() {
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
-              href={whatsappLink(BOOK_MESSAGE)}
+              href={whatsappLink(MESSAGES.book)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#25D366] to-[#1aa851] px-9 py-4 text-lg font-extrabold text-white shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-all hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(37,211,102,0.65)]"
@@ -125,7 +127,7 @@ export function FinalCta() {
               <WhatsAppIcon size={24} /> Book via WhatsApp
             </a>
             <a
-              href={SITE.phone.href}
+              href={phoneHref}
               className="btn-gold inline-flex items-center justify-center gap-2.5 rounded-full px-9 py-4 text-lg font-extrabold shadow-gold-glow transition-all hover:-translate-y-1 hover:shadow-gold-glow-lg"
             >
               <Phone size={22} /> Book via Call

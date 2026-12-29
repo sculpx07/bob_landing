@@ -1,18 +1,20 @@
 import { ArrowUpRight } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
-import { CELEBRATIONS } from '@/content/landing'
-import { whatsappLink } from '@/content/site'
+import { MESSAGES } from '@/content/messages'
+import { useLanding } from '@/features/landing/LandingProvider'
+import type { Celebration } from '@/features/landing/types'
+import { useContact } from '@/features/landing/useContact'
+import { repeatToFill } from '@/lib/utils/repeatToFill'
 
-type Celebration = (typeof CELEBRATIONS)[number]
-
-const half = Math.ceil(CELEBRATIONS.length / 2)
-const ROW_ONE = CELEBRATIONS.slice(0, half)
-const ROW_TWO = CELEBRATIONS.slice(half)
+/** cards that fill the widest row */
+const MIN_CARDS = 5
+const SECONDS_PER_CARD = 12
 
 const EDGE_FADE = 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)'
 
 function Card({ item, index, hidden }: { item: Celebration; index: number; hidden?: boolean }) {
   const { label, image } = item
+  const { whatsappLink } = useContact()
   return (
     <li aria-hidden={hidden || undefined} className="mr-3 w-[46vw] shrink-0 sm:w-[34vw] md:mr-5 md:w-[260px] lg:w-[280px]">
       <article className="group h-full rounded-[1.75rem] border border-white/15 bg-gradient-to-b from-white/[0.14] to-white/[0.04] p-2 backdrop-blur-sm transition-all duration-500 hover:border-gold-400/60 hover:shadow-[0_18px_50px_rgba(0,0,0,0.45),0_0_28px_rgba(245,199,106,0.18)] md:p-2.5">
@@ -24,12 +26,12 @@ function Card({ item, index, hidden }: { item: Celebration; index: number; hidde
         </header>
 
         <div className="relative aspect-[5/4] overflow-hidden rounded-[1.25rem]">
-          <img src={image} alt={hidden ? '' : `${label} celebration`} loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          {image && <img src={image} alt={hidden ? '' : `${label} celebration`} loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />}
           <div className="absolute inset-0 bg-gradient-to-t from-[#1a0220]/35 via-transparent to-transparent" />
         </div>
 
         <a
-          href={whatsappLink(`Hi! I'd like to book a private theatre for a ${label} celebration.`)}
+          href={whatsappLink(MESSAGES.celebration(label))}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={hidden ? -1 : undefined}
@@ -49,15 +51,16 @@ function Card({ item, index, hidden }: { item: Celebration; index: number; hidde
 }
 
 /** One endless row. The list is shown twice and slid by exactly half its width, so the loop never jumps. */
-function MarqueeRow({ items, offset, reverse, seconds, label }: { items: readonly Celebration[]; offset: number; reverse?: boolean; seconds: number; label: string }) {
+function MarqueeRow({ items, offset, reverse, label }: { items: readonly Celebration[]; offset: number; reverse?: boolean; label: string }) {
+  const row = repeatToFill(items, MIN_CARDS)
   return (
     <div className="overflow-hidden py-3 motion-reduce:overflow-x-auto [&::-webkit-scrollbar]:hidden" style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE, scrollbarWidth: 'none' }}>
       <ul
         aria-label={label}
         className="celeb-track flex w-max hover:[animation-play-state:paused]"
-        style={{ animationName: reverse ? 'celebRight' : 'celebLeft', animationDuration: `${seconds}s` }}
+        style={{ animationName: reverse ? 'celebRight' : 'celebLeft', animationDuration: `${row.length * SECONDS_PER_CARD}s` }}
       >
-        {[...items, ...items].map((item, n) => (
+        {[...row, ...row].map((item, n) => (
           <Card key={`${item.id}-${n}`} item={item} index={offset + (n % items.length)} hidden={n >= items.length} />
         ))}
       </ul>
@@ -66,6 +69,10 @@ function MarqueeRow({ items, offset, reverse, seconds, label }: { items: readonl
 }
 
 export function Celebrations() {
+  const { celebrations } = useLanding()
+  const { items } = celebrations
+  if (items.length === 0) return null
+  const half = Math.ceil(items.length / 2)
   return (
     <div className="relative overflow-hidden">
       <style>{`
@@ -86,20 +93,20 @@ export function Celebrations() {
       <section id="celebrations" className="relative scroll-mt-36 py-16 md:py-24">
         <div className="mx-auto mb-12 max-w-5xl px-4 text-center md:mb-16">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" /> Celebrations
+            <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" /> {celebrations.eyebrow}
           </p>
           <h2 className="font-display text-3xl font-bold leading-[1.1] text-white md:text-5xl">
-            Make Your Special Day{' '}
-            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">Unforgettable</span>
+            {celebrations.title}{' '}
+            <span className="bg-gradient-to-r from-[#F5C76A] via-[#ff9bb8] to-[#F5C76A] bg-clip-text text-transparent">{celebrations.titleHighlight}</span>
             <br className="hidden md:block" />{' '}
-            in Our Private Theatre
+            {celebrations.titleEnd}
           </h2>
         </div>
 
         {/* row 1 drifts left, row 2 drifts right; hover pauses both */}
         <div className="mx-auto max-w-7xl space-y-3 px-4 md:space-y-5 md:px-6">
-          <MarqueeRow items={ROW_ONE} offset={0} seconds={70} label="Celebrations, first row" />
-          <MarqueeRow items={ROW_TWO} offset={half} reverse seconds={80} label="Celebrations, second row" />
+          <MarqueeRow items={items.slice(0, half)} offset={0} label="Celebrations, first row" />
+          {items.length > half && <MarqueeRow items={items.slice(half)} offset={half} reverse label="Celebrations, second row" />}
         </div>
       </section>
     </div>

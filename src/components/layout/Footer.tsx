@@ -1,18 +1,23 @@
 import { Phone, MapPin } from 'lucide-react'
 import { LOGO_URL } from '@/lib/brand'
-import { NAV_LINKS, SITE, whatsappLink } from '@/content/site'
+import { MESSAGES } from '@/content/messages'
+import { NAV_LINKS } from '@/content/nav'
+import { useLanding } from '@/features/landing/LandingProvider'
+import { useContact } from '@/features/landing/useContact'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { InstagramIcon } from '@/components/icons/InstagramIcon'
 import { FacebookIcon } from '@/components/icons/FacebookIcon'
 import { YoutubeIcon } from '@/components/icons/YoutubeIcon'
 
 export function Footer() {
+  const { footer } = useLanding()
+  const { address, facebookUrl, instagramUrl, mapUrl, phone, phoneHref, whatsappLink, youtubeUrl } = useContact()
   const year = new Date().getFullYear()
   const socials = [
-    { icon: <InstagramIcon size={16} />, href: SITE.instagramUrl, label: 'Instagram' },
-    { icon: <FacebookIcon size={16} />, href: SITE.facebookUrl, label: 'Facebook' },
-    { icon: <YoutubeIcon size={16} />, href: SITE.youtubeUrl, label: 'YouTube' },
-  ]
+    { icon: <InstagramIcon size={16} />, href: instagramUrl, label: 'Instagram' },
+    { icon: <FacebookIcon size={16} />, href: facebookUrl, label: 'Facebook' },
+    { icon: <YoutubeIcon size={16} />, href: youtubeUrl, label: 'YouTube' },
+  ].filter((s) => s.href)
 
   return (
     <footer className="bg-[#0a0710] border-t border-white/10 pt-14 pb-6">
@@ -21,7 +26,7 @@ export function Footer() {
           <div className="flex flex-col gap-5">
             <img src={LOGO_URL} alt="BOB Talkies" className="h-20 w-auto self-start" />
             <p className="text-white/55 text-sm leading-relaxed max-w-[240px]">
-              Hyderabad's most loved private theatre experience for every celebration worth remembering.
+              {footer.text}
             </p>
           </div>
 
@@ -41,17 +46,17 @@ export function Footer() {
             <h3 className="text-white font-bold text-base uppercase tracking-wider mb-2">Contact</h3>
             <div className="w-8 h-0.5 bg-[#c9a84c] mb-4 rounded-full" />
             <div className="space-y-2.5 text-sm text-white/55">
-              <a href={SITE.phone.href} className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={phoneHref} className="flex items-center gap-2 hover:text-white transition-colors">
                 <Phone size={13} className="text-[#c9a84c] shrink-0" />
-                {SITE.phone.display}
+                {phone}
               </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={whatsappLink(MESSAGES.general)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
                 <WhatsAppIcon size={13} className="text-[#c9a84c] shrink-0" />
                 WhatsApp Us
               </a>
-              <a href={SITE.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white transition-colors">
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white transition-colors">
                 <MapPin size={13} className="text-[#c9a84c] shrink-0 mt-0.5" />
-                <address className="not-italic whitespace-pre-line leading-relaxed">{SITE.address}</address>
+                <address className="not-italic whitespace-pre-line leading-relaxed">{address}</address>
               </a>
             </div>
             <div className="flex gap-3 mt-5">
