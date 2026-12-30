@@ -124,6 +124,8 @@ export function Theatres() {
                   <h3 className="relative mt-3 font-display text-4xl font-black leading-tight text-white md:text-5xl">{t.name}</h3>
                   <div aria-hidden="true" className="mt-4 h-1 w-16 rounded-full transition-all duration-500 group-hover:w-28" style={{ background: accent }} />
 
+                  {t.description && <p className="relative mt-4 whitespace-pre-line text-sm leading-relaxed text-white/75 md:text-base">{t.description}</p>}
+
                   <div className="mt-5 flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ background: `${accent}22`, border: `1px solid ${accent}55` }}>
                       <Users size={18} style={{ color: accent }} aria-hidden="true" />

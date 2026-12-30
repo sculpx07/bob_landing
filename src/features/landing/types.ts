@@ -65,6 +65,8 @@ export interface Theatre {
   image: string
   /** every photo of the theatre, the first one being `image` */
   images?: string[]
+  /** plain text; missing or '' = no description line */
+  description?: string
   guestsMin: number
   guestsMax: number
   /** name '' = no theme line */
