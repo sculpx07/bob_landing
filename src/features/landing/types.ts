@@ -65,10 +65,12 @@ export interface Theatre {
   image: string
   /** every photo of the theatre, the first one being `image` */
   images?: string[]
-  /** plain text; missing or '' = no description line */
-  description?: string
   guestsMin: number
   guestsMax: number
+  /** each as typed in the admin; missing or '' = not shown */
+  screenSize?: string
+  resolution?: string
+  soundSystem?: string
   /** name '' = no theme line */
   theme: { name: string; emoji: string; color: string }
 }

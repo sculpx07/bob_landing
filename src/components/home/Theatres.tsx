@@ -1,4 +1,4 @@
-import { ArrowRight, Users } from 'lucide-react'
+import { ArrowRight, MapPin, Monitor, Sparkles, Users, Volume2 } from 'lucide-react'
 import { useLanding } from '@/features/landing/LandingProvider'
 import { useContact } from '@/features/landing/useContact'
 import { withName } from '@/lib/utils/withName'
@@ -42,7 +42,9 @@ function GoldWave({ className, sparks, flip }: { className: string; sparks: type
 
 export function Theatres() {
   const { buttons, messages, theatres } = useLanding()
-  const { whatsappLink } = useContact()
+  const { whatsappLink, address, city, mapUrl } = useContact()
+  // the last two parts of the address without the PIN code, e.g. "Kukatpally, Hyderabad"
+  const location = address.split(/[,\n]/).map((part) => part.replace(/\b\d{6}\b/, '').trim()).filter(Boolean).slice(-2).join(', ') || city
   if (theatres.items.length === 0) return null
   return (
     <section id="theatres" className="relative scroll-mt-36 overflow-hidden py-14 md:py-20" aria-labelledby="featured-theatres-heading">
@@ -74,6 +76,11 @@ export function Theatres() {
             const { theme } = t
             const accent = theme.color
             const flip = i % 2 === 1
+            const specs = [
+              { icon: Monitor, label: 'Screen size', value: t.screenSize },
+              { icon: Sparkles, label: 'Resolution', value: t.resolution },
+              { icon: Volume2, label: 'Sound system', value: t.soundSystem },
+            ].filter((spec) => spec.value)
             const images = t.images?.length ? t.images : [t.image].filter(Boolean)
             return (
               <li key={t.id} className="group relative grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-0">
@@ -124,8 +131,6 @@ export function Theatres() {
                   <h3 className="relative mt-3 font-display text-4xl font-black leading-tight text-white md:text-5xl">{t.name}</h3>
                   <div aria-hidden="true" className="mt-4 h-1 w-16 rounded-full transition-all duration-500 group-hover:w-28" style={{ background: accent }} />
 
-                  {t.description && <p className="relative mt-4 whitespace-pre-line text-sm leading-relaxed text-white/75 md:text-base">{t.description}</p>}
-
                   <div className="mt-5 flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ background: `${accent}22`, border: `1px solid ${accent}55` }}>
                       <Users size={18} style={{ color: accent }} aria-hidden="true" />
@@ -135,6 +140,24 @@ export function Theatres() {
                       {theatres.guestsLabel}
                     </p>
                   </div>
+
+                  <ul className="relative mt-5 flex flex-wrap gap-2">
+                    {specs.map(({ icon: Icon, label, value }) => (
+                      <li key={label} title={label} className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white/85">
+                        <Icon size={16} style={{ color: accent }} aria-hidden="true" />
+                        <span className="sr-only">{label}: </span>
+                        {value}
+                      </li>
+                    ))}
+                    {location && (
+                      <li>
+                        <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white/85 transition-colors hover:bg-white/15">
+                          <MapPin size={16} style={{ color: accent }} aria-hidden="true" />
+                          {location}
+                        </a>
+                      </li>
+                    )}
+                  </ul>
 
                   <a
                     href={whatsappLink(withName(messages.theatre, t.name))}
